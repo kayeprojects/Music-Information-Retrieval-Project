@@ -1,124 +1,124 @@
 <div align="center">
 
-# Indonesian Music Information Retrieval
+# Temu Kembali Informasi Musik Indonesia
 
-**End-to-end Classical & Modern Information Retrieval System on ANTARA News Indonesian Music Corpus**
+**Sistem Information Retrieval Klasik dan Modern End-to-End pada Korpus Berita Musik Indonesia ANTARA News**
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-18181B?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Web%20Prototype-0F766E?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Prototipe%20Web-0F766E?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Sentence Transformers](https://img.shields.io/badge/Model-multilingual--e5--base-FF3B1D?style=flat-square)](https://huggingface.co/intfloat/multilingual-e5-base)
-[![Corpus](https://img.shields.io/badge/Corpus-974%20Curated%20Articles-1D4ED8?style=flat-square)](https://www.antaranews.com/tag/musik-indonesia)
+[![Korpus](https://img.shields.io/badge/Korpus-974%20Artikel%20Terkurasi-1D4ED8?style=flat-square)](https://www.antaranews.com/tag/musik-indonesia)
 
-[Overview](#overview) · [Interface Preview](#interface-preview) · [Evaluation & Charts](#evaluation--charts) · [Project Structure](#project-structure) · [Quickstart](#quickstart)
+[Ringkasan](#ringkasan) · [Pratinjau Antarmuka](#pratinjau-antarmuka) · [Evaluasi & Grafik](#evaluasi--grafik) · [Struktur Proyek](#struktur-proyek) · [Cara Menjalankan](#cara-menjalankan)
 
 </div>
 
 ---
 
-## Overview
+## Ringkasan
 
-This repository implements a complete three-stage **Information Retrieval (IR)** pipeline focused on Indonesian music journalism from **ANTARA News**:
+Repositori ini berisi implementasi lengkap tiga tahap proyek **Temu Kembali Informasi (Information Retrieval)** pada domain berita **Musik Indonesia** bersumber dari **ANTARA News**:
 
-1. **Stage 1: Web Crawling & Corpus Construction**
-   Ethical crawling from `antaranews.com/tag/musik-indonesia` with `robots.txt` compliance, rate limiting, HTML boilerplate removal, relevance filtering, and deduplication (**997 raw articles**).
-2. **Stage 2: Classical Information Retrieval (`tugas2_ir/`)**
-   Indonesian text normalization, stopword filtering (preserving negation terms), light affix stemming, Inverted Index construction, Boolean Retrieval (`AND`, `OR`, `NOT`), **TF-IDF + Cosine Similarity**, and **BM25** (`k1=1.2`, `b=0.75`), served via CLI and Streamlit.
-3. **Stage 3: Modern Information Retrieval (`tugas3_ir/`)**
-   Non-destructive corpus curation (**974 clean articles**, excluding 23 multi-topic roundups and off-topic items), dense **Semantic Search** using `intfloat/multilingual-e5-base` (`768-dim`, `query:` / `passage:` asymmetric prefixes, L2-normalized cosine similarity), and **Hybrid Search** via **Reciprocal Rank Fusion (RRF, `k=60`)**, bundled with a self-contained **FastAPI + Editorial Swiss/Y2K** web interface and an executable Jupyter Notebook.
-
----
-
-## Interface Preview
-
-### 1. Archival Search Console (Hybrid RRF, Semantic E5, BM25, TF-IDF)
-<p align="center">
-  <img src="assets/ui_search.png" alt="Editorial Swiss/Y2K Search Interface showing Hybrid RRF results and rank breakdown" width="100%" />
-</p>
-
-### 2. Three-Lane Side-by-Side Model Comparison
-<p align="center">
-  <img src="assets/ui_compare.png" alt="Side-by-side comparison of BM25, Semantic E5-base, and Hybrid RRF with overlap and Jaccard telemetry" width="100%" />
-</p>
-
-### 3. Interactive Evaluation Dashboard
-<p align="center">
-  <img src="assets/ui_eval.png" alt="Interactive 12-query evaluation dashboard showing KPI cards and metric tables" width="100%" />
-</p>
+1. **Tugas 1: Web Crawling & Konstruksi Korpus**
+   Pengumpulan artikel dari `antaranews.com/tag/musik-indonesia` dengan kepatuhan `robots.txt`, jeda permintaan (*rate limiting*), pembersihan boilerplate HTML, penyaringan relevansi, dan deduplikasi (**997 artikel mentah**).
+2. **Tugas 2: Classical Information Retrieval (`tugas2_ir/`)**
+   Normalisasi teks Bahasa Indonesia, penyaringan stopword (dengan mempertahankan kata negasi), stemming imbuhan ringan, pembangunan Inverted Index, Boolean Retrieval (`AND`, `OR`, `NOT`), **TF-IDF + Cosine Similarity**, serta **BM25** (`k1=1.2`, `b=0.75`), tersedia melalui CLI dan antarmuka Streamlit.
+3. **Tugas 3: Modern Information Retrieval (`tugas3_ir/`)**
+   Kurasi korpus non-destruktif (**974 artikel bersih**, mengeluarkan 23 artikel roundup multi-topik dan berita non-musik), **Semantic Search** berbasis dense embedding `intfloat/multilingual-e5-base` (`768-dim`, prefiks asimetris `query:` / `passage:`, cosine similarity pada vektor L2-normalized), serta **Hybrid Search** menggunakan **Reciprocal Rank Fusion (RRF, `k=60`)**, dilengkapi prototipe web **FastAPI + Editorial Swiss/Y2K** dan Jupyter Notebook yang dapat dijalankan penuh.
 
 ---
 
-## Evaluation & Charts
+## Pratinjau Antarmuka
 
-All four retrieval models were benchmarked on the exact same curated corpus (**974 documents**), **12 evaluation queries** (6 topical/lexical `Q01-Q06` + 6 semantic/paraphrase `Q07-Q12`), and a **blind TREC-style pooled ground truth** (357 judged query-document pairs, 205 relevant).
+### 1. Konsol Pencarian Arsip (Hybrid RRF, Semantic E5, BM25, TF-IDF)
+<p align="center">
+  <img src="assets/ui_search.png" alt="Antarmuka Pencarian Editorial Swiss/Y2K menampilkan hasil Hybrid RRF dan rincian peringkat" width="100%" />
+</p>
 
-| Model | P@5 | R@5 | MRR@5 | MAP@5 | P@10 | R@10 | MRR@10 | MAP@10 | Latency (CPU) |
+### 2. Perbandingan Model 3 Kolom (Side-by-Side)
+<p align="center">
+  <img src="assets/ui_compare.png" alt="Perbandingan berdampingan BM25, Semantic E5-base, dan Hybrid RRF beserta telemetri overlap dan Jaccard" width="100%" />
+</p>
+
+### 3. Dashboard Evaluasi Interaktif
+<p align="center">
+  <img src="assets/ui_eval.png" alt="Dashboard evaluasi interaktif 12 query menampilkan kartu KPI dan tabel metrik" width="100%" />
+</p>
+
+---
+
+## Evaluasi & Grafik
+
+Keempat model retrieval diuji pada korpus terkurasi yang identik (**974 dokumen**), **12 query evaluasi** (6 topikal/leksikal `Q01-Q06` + 6 semantik/parafrase `Q07-Q12`), dan **pooled ground truth bergaya TREC** yang diaudit secara blind (357 pasangan query-dokumen dinilai, 205 relevan).
+
+| Model | P@5 | R@5 | MRR@5 | MAP@5 | P@10 | R@10 | MRR@10 | MAP@10 | Latensi (CPU) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **TF-IDF + Cosine** | 0.8000 | 0.2433 | 0.8611 | 0.7469 | **0.7583** | **0.4635** | 0.8611 | **0.6834** | 8.6 ms |
 | **BM25 (`k1=1.2, b=0.75`)** | 0.7833 | 0.2371 | 0.8333 | 0.7272 | 0.7167 | 0.4271 | 0.8417 | 0.6390 | 7.5 ms |
 | **Semantic (`E5-base`)** | 0.6000 | 0.1793 | **0.9167** | 0.5061 | 0.6000 | 0.3622 | **0.9167** | 0.4630 | 192.6 ms |
 | **Hybrid (`RRF k=60`)** | 0.7167 | 0.2206 | 0.8750 | 0.6417 | 0.6750 | 0.4058 | 0.8750 | 0.5703 | 196.2 ms |
 
-### Overall Retrieval Performance (`K = 10`)
+### Perbandingan Performa Keseluruhan (`K = 10`)
 <p align="center">
-  <img src="assets/chart_overall_metrics.png" alt="Overall comparison of Precision@10, Recall@10, MRR@10, and MAP@10 across TF-IDF, BM25, Semantic, and Hybrid RRF" width="90%" />
+  <img src="assets/chart_overall_metrics.png" alt="Perbandingan keseluruhan Precision@10, Recall@10, MRR@10, dan MAP@10 antara TF-IDF, BM25, Semantic, dan Hybrid RRF" width="90%" />
 </p>
 
-### Per-Query MAP@10 Profile: Topical (`Q01-Q06`) vs Semantic Paraphrase (`Q07-Q12`)
+### Profil MAP@10 per Query: Topikal (`Q01-Q06`) vs Semantik Parafrase (`Q07-Q12`)
 <p align="center">
-  <img src="assets/chart_per_query_map10.png" alt="Per-query MAP@10 profile comparing BM25, Semantic E5-base, and Hybrid RRF" width="92%" />
+  <img src="assets/chart_per_query_map10.png" alt="Profil MAP@10 per query membandingkan BM25, Semantic E5-base, dan Hybrid RRF" width="92%" />
 </p>
 
-**Key Empirical Takeaways:**
-- **Highest First-Hit Accuracy (`MRR@10`):** Semantic Search (`E5-base`) achieved **0.9167** overall (1.0000 on topical queries) and resolved severe vocabulary mismatch on paraphrase queries such as `Q11` (*MRR 1.00 vs BM25 0.10*, Top-10 overlap `0/10`).
-- **Strong Lexical Precision (`MAP@10`):** On a homogeneous single-domain corpus, TF-IDF and BM25 (with 2x title weighting) remain strongest on explicit genre/entity queries (`Q01-Q06`).
-- **Balanced Fusion (`Hybrid RRF`):** Combining BM25 and Semantic via RRF (`k=60`) lifted Semantic MAP@10 by **+0.1073** (`0.4630 -> 0.5703`), kept MRR@10 above both classical baselines (`0.8750`), and achieved the top MAP@10 on semantic queries `Q07`, `Q08`, and `Q09`.
+**Temuan Empiris Utama:**
+- **Ketepatan Hasil Pertama Tertinggi (`MRR@10`):** Semantic Search (`E5-base`) meraih skor tertinggi **0.9167** (1.0000 pada seluruh query topikal) dan mampu mengatasi *vocabulary mismatch* berat pada query parafrase seperti `Q11` (*MRR 1.00 vs BM25 0.10*, overlap Top-10 `0/10`).
+- **Presisi Leksikal Kuat (`MAP@10`):** Pada korpus satu domain yang homogen, TF-IDF dan BM25 (dengan bobot judul 2x) tetap paling kuat untuk query kata kunci genre dan entitas eksplisit (`Q01-Q06`).
+- **Fusi Seimbang (`Hybrid RRF`):** Penggabungan BM25 dan Semantic lewat RRF (`k=60`) mendongkrak MAP@10 Semantic sebesar **+0.1073** (`0.4630 -> 0.5703`), menjaga MRR@10 di atas kedua metode klasik (`0.8750`), serta meraih MAP@10 terbaik pada query semantik `Q07`, `Q08`, dan `Q09`.
 
 ---
 
-## Project Structure
+## Struktur Proyek
 
 ```text
 .
 ├── (2023-489) Tugas1_IR_Crawler_Musik Indonesia [ANTARA News Web].ipynb
 ├── dataset_musik_indonesia_antaranews.csv
-├── assets/                                   # Curated UI previews and evaluation charts
-├── tugas2_ir/                                # Stage 2: Classical IR
+├── assets/                                   # Pratinjau UI dan grafik evaluasi untuk README
+├── tugas2_ir/                                # Tugas 2: Classical IR
 │   ├── src/                                  # Preprocessing, inverted index, Boolean, TF-IDF, BM25
-│   ├── evaluation/                           # Classical queries and metrics
-│   ├── app.py & streamlit_app.py             # CLI and Streamlit interfaces
+│   ├── evaluation/                           # Query uji dan metrik klasik
+│   ├── app.py & streamlit_app.py             # Antarmuka CLI dan Streamlit
 │   └── README.md
-└── tugas3_ir/                                # Stage 3: Modern IR (Semantic + Hybrid RRF)
-    ├── data/                                 # Curated corpus (974 docs) + exclusion log
-    ├── artifacts/                            # Precomputed L2-normalized embeddings (974 x 768)
-    ├── src/                                  # Corpus, classic baseline, semantic E5, hybrid RRF, facade
-    ├── evaluation/                           # 12 queries, blind pooled ground truth, metrics & JSON API
-    ├── notebooks/                            # Executable end-to-end Jupyter Notebook
-    ├── web/                                  # FastAPI backend + self-contained Editorial Swiss/Y2K UI
+└── tugas3_ir/                                # Tugas 3: Modern IR (Semantic + Hybrid RRF)
+    ├── data/                                 # Korpus terkurasi (974 dokumen) + log eksklusi
+    ├── artifacts/                            # Cache embedding L2-normalized (974 x 768)
+    ├── src/                                  # Corpus, baseline klasik, semantic E5, hybrid RRF, facade
+    ├── evaluation/                           # 12 query, pooled ground truth, metrik & JSON API
+    ├── notebooks/                            # Jupyter Notebook executable end-to-end
+    ├── web/                                  # Backend FastAPI + UI Editorial Swiss/Y2K self-contained
     ├── tests/                                # Unit tests
-    ├── run_pipeline.py & run_app.py          # Build script & single-command web launcher
+    ├── run_pipeline.py & run_app.py          # Skrip build & launcher web 1 perintah
     └── README.md
 ```
 
 ---
 
-## Quickstart
+## Cara Menjalankan
 
-### Modern IR Web Prototype (Stage 3)
+### Prototipe Web Modern IR (Tugas 3)
 ```bash
 cd tugas3_ir
 pip install -r requirements.txt
 python run_app.py
 ```
-Open **`http://127.0.0.1:8000`** in your browser. Precomputed embeddings are included in `tugas3_ir/artifacts/doc_embeddings.npy` so startup is immediate.
+Buka **`http://127.0.0.1:8000`** di browser. Matriks embedding sudah tersedia di `tugas3_ir/artifacts/doc_embeddings.npy` sehingga server langsung siap dipakai tanpa menunggu encoding ulang.
 
-To rebuild the curated dataset and embeddings from scratch or re-run evaluation & tests:
+Untuk membangun ulang korpus & embedding dari awal atau menjalankan ulang evaluasi dan unit test:
 ```bash
 python run_pipeline.py --force
 python -m evaluation.evaluate
 python -m unittest tests.test_tugas3 -v
 ```
 
-### Classical Search Engine (Stage 2)
+### Mesin Pencari Klasik (Tugas 2)
 ```bash
 cd tugas2_ir
 pip install -r requirements.txt
@@ -128,6 +128,6 @@ streamlit run streamlit_app.py
 
 ---
 
-## Methodological Note
+## Catatan Metodologis
 
-Semantic Search computes **vector representation proximity (cosine similarity)** in a Transformer embedding space rather than human-like semantic understanding. Detailed architecture, formulas, and stage-specific documentation are available in [`tugas2_ir/README.md`](tugas2_ir/README.md) and [`tugas3_ir/README.md`](tugas3_ir/README.md).
+Semantic Search menghitung **kedekatan representasi vektor (*cosine similarity*)** dalam ruang embedding Transformer, bukan pemahaman makna seperti manusia. Dokumentasi teknis mendalam tiap tahap tersedia pada [`tugas2_ir/README.md`](tugas2_ir/README.md) dan [`tugas3_ir/README.md`](tugas3_ir/README.md).
