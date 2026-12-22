@@ -8,9 +8,9 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-Prototipe%20Web-0F766E?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Sentence Transformers](https://img.shields.io/badge/Model-multilingual--e5--base-FF3B1D?style=flat-square)](https://huggingface.co/intfloat/multilingual-e5-base)
 [![Korpus](https://img.shields.io/badge/Korpus-974%20Artikel%20Terkurasi-1D4ED8?style=flat-square)](https://www.antaranews.com/tag/musik-indonesia)
-[![Live Prototype](https://img.shields.io/badge/Live%20Prototype-Cloudflare%20Edge-0D0D0D?style=flat-square&logo=cloudflare&logoColor=F38020)](https://music-information-retrieval-project.rifkyrofiq01.workers.dev/)
+[![Live Prototype](https://img.shields.io/badge/Live%20Prototype-Cloudflare%20Edge-0D0D0D?style=flat-square&logo=cloudflare&logoColor=F38020)](https://music-information-retrieval.kayeprojects.workers.dev/)
 
-[Live Prototype](https://music-information-retrieval-project.rifkyrofiq01.workers.dev/) · [Ringkasan](#ringkasan) · [Pratinjau Antarmuka](#pratinjau-antarmuka) · [Evaluasi & Grafik](#evaluasi--grafik) · [Struktur Proyek](#struktur-proyek) · [Cara Menjalankan](#cara-menjalankan)
+[Live Prototype](https://music-information-retrieval.kayeprojects.workers.dev/) · [Ringkasan](#ringkasan) · [Pratinjau Antarmuka](#pratinjau-antarmuka) · [Evaluasi & Grafik](#evaluasi--grafik) · [Struktur Proyek](#struktur-proyek) · [Cara Menjalankan](#cara-menjalankan)
 
 </div>
 
@@ -108,7 +108,7 @@ Keempat model retrieval diuji pada korpus terkurasi yang identik (**974 dokumen*
 
 ### Prototipe Online (Live Deployment — Cloudflare Edge)
 Prototipe Tugas 3 dapat diakses langsung tanpa instalasi di:
-**https://music-information-retrieval-project.rifkyrofiq01.workers.dev/**
+**https://music-information-retrieval.kayeprojects.workers.dev/**
 
 Arsitektur static (`tugas3_ir/deploy/`, 5,99 MB) mengekspor korpus terkurasi, indeks terbalik klasik (`BM25` & `TF-IDF`), matriks embedding `974 × 768` (`float16`), serta 12 vektor preset untuk respons instan (`<10 ms`), dan menjalankan **`Xenova/multilingual-e5-base` (ONNX `q8`)** langsung di browser melalui `Transformers.js` untuk query bebas baru.
 

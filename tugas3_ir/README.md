@@ -2,7 +2,7 @@
 
 Sistem Temu Kembali Informasi modern untuk korpus berita **Musik Indonesia (ANTARA News)** yang membandingkan pendekatan klasik (**TF-IDF + Cosine**, **BM25**) dengan pendekatan modern (**Semantic Search** berbasis `intfloat/multilingual-e5-base`) serta pengayaan **Hybrid Search (Reciprocal Rank Fusion / RRF)**.
 
-**Live Prototype:** https://music-information-retrieval-project.rifkyrofiq01.workers.dev/  
+**Live Prototype:** https://music-information-retrieval.kayeprojects.workers.dev/  
 **Repository GitHub:** https://github.com/kayeprojects/Music-Information-Retrieval-Project
 
 ## Struktur Proyek
