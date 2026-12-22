@@ -2,6 +2,9 @@
 
 Sistem Temu Kembali Informasi modern untuk korpus berita **Musik Indonesia (ANTARA News)** yang membandingkan pendekatan klasik (**TF-IDF + Cosine**, **BM25**) dengan pendekatan modern (**Semantic Search** berbasis `intfloat/multilingual-e5-base`) serta pengayaan **Hybrid Search (Reciprocal Rank Fusion / RRF)**.
 
+**Live Prototype:** https://music-information-retrieval-project.rifkyrofiq01.workers.dev/  
+**Repository GitHub:** https://github.com/kayeprojects/Music-Information-Retrieval-Project
+
 ## Struktur Proyek
 
 ```text
@@ -28,13 +31,18 @@ tugas3_ir/
 │   └── results/                               # CSV hasil evaluasi, JSON API, dan grafik PNG
 ├── web/
 │   ├── server.py                              # FastAPI backend API & static server
-│   └── static/                                # Editorial web UI (index.html, styles.css, app.js)
+│   └── static/                                # Editorial + Swiss/Y2K web UI (index.html, styles.css, app.js)
+├── deploy/                                    # Bundle static deployable (Cloudflare / Vercel + ONNX browser)
+│   ├── data/                                  # docs.json, classic_index.json, embeddings.f16.bin, presets, eval
+│   ├── index.html, styles.css, app.js         # Mesin pencari client-side + Transformers.js E5-base ONNX
+│   └── _headers & vercel.json                 # Konfigurasi header no-referrer & cache
 ├── notebooks/
 │   └── Tugas3_IR_Semantic_Hybrid_Search.ipynb # Notebook end-to-end (lokal & Google Colab)
 ├── tests/
 │   └── test_tugas3.py                         # Unit tests komponen inti IR
+├── build_static_deploy.py                     # Ekspor artefak static untuk deployment gratis
 ├── run_pipeline.py                            # Build dataset terkurasi & embedding
-├── run_app.py                                 # Jalankan prototipe web (1 perintah)
+├── run_app.py                                 # Jalankan prototipe web lokal (1 perintah)
 ├── Laporan_Tugas3_IR_Musik_Indonesia.pdf      # Laporan lengkap BAB I–VI + Lampiran
 └── requirements.txt
 ```
@@ -55,8 +63,11 @@ python -m evaluation.evaluate
 # 3. Jalankan unit tests
 python -m unittest tests.test_tugas3 -v
 
-# 4. Jalankan prototipe web (buka http://127.0.0.1:8000)
+# 4. Jalankan prototipe web lokal (buka http://127.0.0.1:8000)
 python run_app.py
+
+# 5. (Opsional) Bangun ulang bundle static untuk Cloudflare Pages/Workers atau Vercel
+python build_static_deploy.py
 ```
 
 ## Model & Parameter Utama

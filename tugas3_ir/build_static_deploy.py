@@ -114,16 +114,33 @@ def export_static_data() -> None:
         encoding="utf-8",
     )
 
-    # 6. Copy HTML & CSS (switch /static/ to relative ./)
+    # 6. Copy HTML & CSS (switch /static/ to relative ./ + enforce no-referrer for HF CloudFront)
     html = (STATIC_SRC / "index.html").read_text(encoding="utf-8")
+    if 'name="referrer"' not in html:
+        html = html.replace(
+            '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+            '<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <meta name="referrer" content="no-referrer" />',
+        )
     html = html.replace('href="/static/styles.css"', 'href="./styles.css"')
-    html = html.replace('src="/static/app.js"', 'type="module" src="./app.js"')
+    html = html.replace('src="/static/app.js"', 'type="module" src="./app.js?v=4"')
+    html = html.replace("<span>RRF k=60 · COSINE</span>", "<span>RRF k=60 · ONNX v4</span>")
     (DEPLOY_DIR / "index.html").write_text(html, encoding="utf-8")
     shutil.copyfile(STATIC_SRC / "styles.css", DEPLOY_DIR / "styles.css")
 
-    # 7. Cloudflare Pages headers & Vercel config
+    # 7. Cloudflare Pages/Workers headers & Vercel config
     (DEPLOY_DIR / "_headers").write_text(
-        "/data/*\n  Cache-Control: public, max-age=86400\n",
+        "/*\n"
+        "  Referrer-Policy: no-referrer\n"
+        "/\n"
+        "  Cache-Control: no-cache\n"
+        "/index.html\n"
+        "  Cache-Control: no-cache\n"
+        "/app.js\n"
+        "  Cache-Control: no-cache\n"
+        "/styles.css\n"
+        "  Cache-Control: no-cache\n"
+        "/data/*\n"
+        "  Cache-Control: public, max-age=86400\n",
         encoding="utf-8",
     )
     (DEPLOY_DIR / "vercel.json").write_text(
