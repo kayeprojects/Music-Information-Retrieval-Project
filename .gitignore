@@ -7,7 +7,7 @@ __pycache__/
 # Draft reports, assignment specs, & agent context
 *.docx
 Tugas_*.pdf
-tugas3_ir/Laporan_*.pdf
+Laporan_*.pdf
 PROJECT_CONTEXT.md
 docs/
 
