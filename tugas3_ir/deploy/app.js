@@ -322,24 +322,32 @@ class StaticIREngine {
     if (!this.onnxExtractor) {
       if (!this.onnxLoading) {
         this.onnxLoading = (async () => {
-          onProgress?.("MENGUNDUH TRANSFORMERS.JS & E5-BASE ONNX (1× CACHE)…");
-          const { pipeline, env } = await import(
-            "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1/+esm"
-          );
-          env.allowLocalModels = false;
-          this.onnxExtractor = await pipeline(
-            "feature-extraction",
-            this.meta.onnx_model || "Xenova/multilingual-e5-base",
-            {
+          try {
+            const TF_DIST = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1/dist/";
+            onProgress?.("MENGUNDUH TRANSFORMERS.JS & E5-BASE ONNX (1× CACHE)…", 5);
+            const { pipeline, env } = await import(`${TF_DIST}transformers.min.js`);
+            env.allowLocalModels = false;
+            env.useBrowserCache = true;
+            if (env.backends?.onnx?.wasm) {
+              env.backends.onnx.wasm.wasmPaths = TF_DIST;
+              env.backends.onnx.wasm.numThreads = 1;
+            }
+            const modelId = this.meta.onnx_model || "Xenova/multilingual-e5-base";
+            this.onnxExtractor = await pipeline("feature-extraction", modelId, {
               dtype: "q8",
+              device: "wasm",
               progress_callback: (p) => {
                 if (p && typeof p.progress === "number") {
-                  onProgress?.(`LOADING E5-BASE ONNX [${Math.round(p.progress)}%] — ${p.file || ""}`);
+                  const pct = Math.round(p.progress);
+                  onProgress?.(`LOADING E5-BASE ONNX [${pct}%] — ${p.file || ""}`, pct);
                 }
               },
-            }
-          );
-          return this.onnxExtractor;
+            });
+            return this.onnxExtractor;
+          } catch (err) {
+            this.onnxLoading = null;
+            throw err;
+          }
         })();
       }
       await this.onnxLoading;
@@ -593,8 +601,9 @@ async function runSearch(query) {
   els.submitBtn.disabled = true;
   els.submitBtn.textContent = "SCAN…";
   try {
-    const data = await engine.search(query, state.model, state.topK, (msg) => {
+    const data = await engine.search(query, state.model, state.topK, (msg, pct) => {
       els.corpusMeta.textContent = msg;
+      els.searchResults.innerHTML = `<div class="empty-state"><div class="empty-kicker">INITIALIZING BROWSER ONNX // 1× CACHE</div><h2>Memuat encoder <em>multilingual-e5-base</em> (quantized int8)…</h2><p>${esc(msg)}${typeof pct === "number" ? ` (${pct}%)` : ""}</p><div class="score-meter" style="max-width:420px;margin-top:14px;height:8px"><div class="score-meter-fill semantic" style="width:${Math.max(5, pct || 5)}%"></div></div></div>`;
     });
     els.corpusMeta.textContent = defaultMetaLine();
 
@@ -668,8 +677,9 @@ async function runCompare(query) {
   els.submitBtn.textContent = "DIFF…";
   try {
     const k = Math.min(state.topK, 10);
-    const data = await engine.compare(query, k, (msg) => {
+    const data = await engine.compare(query, k, (msg, pct) => {
       els.corpusMeta.textContent = msg;
+      els.compareGrid.innerHTML = `<div class="empty-state full-span"><div class="empty-kicker">INITIALIZING BROWSER ONNX // 1× CACHE</div><h2>Memuat encoder <em>multilingual-e5-base</em> (quantized int8)…</h2><p>${esc(msg)}${typeof pct === "number" ? ` (${pct}%)` : ""}</p><div class="score-meter" style="max-width:420px;margin-top:14px;height:8px"><div class="score-meter-fill semantic" style="width:${Math.max(5, pct || 5)}%"></div></div></div>`;
     });
     els.corpusMeta.textContent = defaultMetaLine();
 
