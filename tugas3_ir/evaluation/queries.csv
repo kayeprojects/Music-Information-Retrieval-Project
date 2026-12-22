@@ -1,0 +1,13 @@
+query_id,category,query,relevance_criteria
+Q01,topical,"musik tradisional Indonesia","Membahas musik tradisional/etnik Nusantara (gamelan, keroncong, angklung, kolintang, sasando, karawitan, musik daerah Indonesia)."
+Q02,topical,"royalti lagu Indonesia","Membahas kebijakan, tata kelola, pembayaran, distribusi, atau regulasi royalti dan hak cipta musik/lagu di Indonesia."
+Q03,topical,"festival musik Indonesia","Membahas penyelenggaraan, lineup, dampak, atau sorotan festival musik di Indonesia (Synchronize Fest, Pestapora, Java Jazz, dll.)."
+Q04,topical,"musik jazz Indonesia","Membahas musisi, konser, festival, album, atau perkembangan musik jazz terkait Indonesia."
+Q05,topical,"musik dangdut Indonesia","Membahas penyanyi, lagu, panggung, koplo, orkes Melayu, atau perkembangan musik dangdut Indonesia."
+Q06,topical,"konser tur band Indonesia","Membahas konser tunggal, tur panggung, atau pertunjukan live grup musik/band Indonesia."
+Q07,semantic,"sengketa hukum pembayaran hak cipta antara pencipta lagu dan penyanyi","Membahas konflik/gugatan hukum, perdebatan izin performing rights, atau perselisihan royalti antara komposer/pencipta lagu dan penyanyi/EO."
+Q08,semantic,"kendala promotor dan keterbatasan lokasi pertunjukan musik di tanah air","Membahas tantangan penyelenggaraan konser di Indonesia: keterbatasan venue, perizinan, tata kelola promotor, tiket, atau aduan penonton."
+Q09,semantic,"pemanfaatan kecerdasan buatan dan platform digital dalam produksi distribusi lagu","Membahas peran AI, platform streaming (Spotify, Apple Music, TikTok, YouTube), atau teknologi digital dalam produksi, distribusi, dan monetisasi musik."
+Q10,semantic,"pelestarian warisan alat musik daerah agar diminati generasi muda","Membahas upaya pelestarian, edukasi, regenerasi, atau pengenalan musik/instrumen tradisional Indonesia kepada kaum muda atau audiens global."
+Q11,semantic,"peluncuran karya perdana atau kembalinya penyanyi lokal ke panggung hiburan","Membahas debut solo, perilisan mini album/EP/single perdana, atau comeback musisi/penyanyi Indonesia setelah jeda berkarya."
+Q12,semantic,"peran pemerintah dan kementerian mendorong ekonomi kreatif sektor musik","Membahas kebijakan, program, regulasi, atau dukungan kementerian/pemerintah/DPR untuk memperkuat industri dan ekonomi kreatif musik Indonesia."

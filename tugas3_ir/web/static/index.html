@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARSIP MUSIK INDONESIA // Modern IR Engine (Tugas 3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Y2K Technical System Strip -->
+  <div class="sys-strip" role="region" aria-label="Status sistem">
+    <div class="sys-strip-inner">
+      <div class="sys-left">
+        <span class="sys-status"><span class="sys-dot" aria-hidden="true"></span>SYS//ONLINE</span>
+        <span class="sys-sep" aria-hidden="true">/</span>
+        <span id="corpus-meta">MEMUAT METADATA KORPUS ANTARA NEWS…</span>
+      </div>
+      <div class="sys-right">
+        <span>TUGAS 03 · MODERN IR</span>
+        <span class="sys-sep" aria-hidden="true">/</span>
+        <span>RRF k=60 · COSINE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Swiss Editorial Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-brand">
+        <div class="issue-tag">
+          <span class="reg-mark" aria-hidden="true">⌖</span>
+          <span>INDEX VOL.03 — ANTARA NEWS ARCHIVE</span>
+        </div>
+        <h1 class="brand-title">
+          ARSIP MUSIK <em class="brand-italic">Indonesia</em>
+        </h1>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Mode antarmuka">
+        <button class="nav-tab is-active" role="tab" aria-selected="true" data-tab="search">
+          <span class="tab-num">01</span> PENCARIAN
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="compare">
+          <span class="tab-num">02</span> BANDINGKAN
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="eval">
+          <span class="tab-num">03</span> EVALUASI
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Swiss Framed Search Console -->
+    <section class="search-console" id="search-panel" aria-label="Konsol pencarian">
+      <form id="search-form" class="search-form" autocomplete="off">
+        <div class="console-input-row">
+          <span class="console-prompt" aria-hidden="true">Q://</span>
+          <input
+            id="query-input"
+            type="text"
+            placeholder="Ketik kata kunci atau pertanyaan bebas, mis. sengketa hukum pembayaran hak cipta…"
+            aria-label="Query pencarian"
+            required
+          />
+          <kbd class="kbd-hint" title="Tekan / untuk fokus">/</kbd>
+          <button type="submit" class="btn-primary" id="submit-btn">CARI ↗</button>
+        </div>
+
+        <div class="console-controls">
+          <div class="control-block" id="model-control-group">
+            <span class="control-label">MODE RETRIEVAL</span>
+            <div class="segmented" role="radiogroup" aria-label="Pilih model retrieval">
+              <button type="button" class="seg-btn is-active" data-model="hybrid">HYBRID RRF</button>
+              <button type="button" class="seg-btn" data-model="semantic">SEMANTIC E5</button>
+              <button type="button" class="seg-btn" data-model="bm25">BM25</button>
+              <button type="button" class="seg-btn" data-model="tfidf">TF-IDF</button>
+            </div>
+          </div>
+
+          <div class="control-block control-block-right">
+            <label class="control-label" for="topk-select">LIMIT HASIL</label>
+            <select id="topk-select" class="select-input">
+              <option value="5">TOP 05</option>
+              <option value="10" selected>TOP 10</option>
+              <option value="15">TOP 15</option>
+              <option value="20">TOP 20</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <div class="samples-bar">
+        <span class="samples-label">PRESET QUERY</span>
+        <div class="samples-list" id="sample-chips"></div>
+      </div>
+    </section>
+
+    <!-- TAB 01: SINGLE SEARCH -->
+    <section class="tab-view is-active" id="view-search" role="tabpanel">
+      <div class="result-meta-bar" id="search-meta" hidden>
+        <div id="search-meta-text"></div>
+        <div class="meta-hint" id="search-meta-hint"></div>
+      </div>
+      <div id="search-results" class="results-ledger">
+        <div class="empty-state">
+          <div class="empty-kicker">READY // VECTOR + LEXICAL ENGINE</div>
+          <h2>Telusuri arsip berita musik Indonesia berdasarkan <em>makna</em> dan presisi kata.</h2>
+          <p>Pilih salah satu preset query di atas atau ketik pertanyaan konseptual untuk mengamati cara <strong>Hybrid RRF</strong> memadukan ketepatan leksikal <strong>BM25</strong> dengan kedekatan kosinus vektor <strong>intfloat/multilingual-e5-base</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 02: SIDE-BY-SIDE COMPARE -->
+    <section class="tab-view" id="view-compare" role="tabpanel" hidden>
+      <div class="compare-summary" id="compare-summary" hidden></div>
+      <div class="compare-grid" id="compare-grid">
+        <div class="empty-state full-span">
+          <div class="empty-kicker">MATRIX // 3-LANE COMPARISON</div>
+          <h2>Bandingkan <em>BM25</em> vs <em>Semantic E5</em> vs <em>Hybrid RRF</em> secara serentak.</h2>
+          <p>Masukkan query parafrase atau topikal lalu tekan <strong>CARI ↗</strong> untuk memetakan pergeseran peringkat, indeks overlap Jaccard, dan kontribusi fusi RRF secara langsung.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 03: EVALUATION DASHBOARD -->
+    <section class="tab-view" id="view-eval" role="tabpanel" hidden>
+      <div id="eval-content" class="eval-layout">
+        <div class="empty-state">Memuat data evaluasi 12 query…</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Reading Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="doc-drawer" aria-hidden="true" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <div class="drawer-id-group">
+        <span class="reg-mark" aria-hidden="true">+</span>
+        <span class="mono-tag" id="drawer-doc-id">DOC//000</span>
+      </div>
+      <button type="button" class="btn-icon" id="drawer-close" aria-label="Tutup panel artikel">ESC ✕</button>
+    </div>
+    <div class="drawer-body">
+      <h2 id="drawer-title" class="drawer-title"></h2>
+      <div class="drawer-meta" id="drawer-meta"></div>
+      <div class="drawer-text" id="drawer-text"></div>
+    </div>
+    <div class="drawer-footer">
+      <a id="drawer-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary">BUKA ARTIKEL ASLI ANTARA NEWS ↗</a>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>TUGAS 03 — TEMU KEMBALI INFORMASI MODERN · ANTARA NEWS MUSIK INDONESIA</span>
+      <span>CATATAN: SEMANTIC SEARCH MENGHITUNG KEDEKATAN VEKTOR (COSINE SIMILARITY), BUKAN PEMAHAMAN MAKNA MANUSIA.</span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

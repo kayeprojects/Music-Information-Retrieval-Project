@@ -1,0 +1,13 @@
+﻿query_id,category,query,relevant_total,bm25_sem_overlap@10,bm25_sem_jaccard@10,bm25_top5,semantic_top5,hybrid_top5,bm25_hits@10,semantic_hits@10,hybrid_hits@10
+Q01,topical,musik tradisional Indonesia,11,5,0.3333,D510|D508|D584|D966|D010,D510|D966|D425|D108|D104,D510|D966|D508|D259|D937,8,5,6
+Q02,topical,royalti lagu Indonesia,31,5,0.3333,D290|D150|D194|D694|D183,D150|D869|D486|D694|D069,D150|D694|D869|D194|D223,10,10,10
+Q03,topical,festival musik Indonesia,24,2,0.1111,D986|D294|D052|D049|D593,D741|D354|D543|D986|D340,D986|D617|D294|D159|D481,9,4,6
+Q04,topical,musik jazz Indonesia,20,5,0.3333,D481|D049|D593|D379|D877,D049|D481|D620|D877|D048,D049|D481|D877|D048|D379,9,8,9
+Q05,topical,musik dangdut Indonesia,16,7,0.5385,D504|D472|D791|D161|D676,D425|D171|D791|D161|D650,D791|D504|D425|D171|D161,8,6,7
+Q06,topical,konser tur band Indonesia,16,2,0.1111,D190|D898|D191|D375|D933,D190|D773|D695|D222|D076,D190|D191|D375|D337|D188,8,5,8
+Q07,semantic,sengketa hukum pembayaran hak cipta antara pencipta lagu dan penyanyi,13,2,0.1111,D633|D726|D869|D027|D570,D885|D714|D636|D633|D570,D633|D570|D885|D869|D670,5,5,6
+Q08,semantic,kendala promotor dan keterbatasan lokasi pertunjukan musik di tanah air,12,2,0.1111,D454|D545|D471|D137|D542,D454|D545|D385|D116|D483,D454|D545|D385|D862|D861,6,6,7
+Q09,semantic,pemanfaatan kecerdasan buatan dan platform digital dalam produksi distribusi lagu,15,2,0.1111,D152|D064|D453|D118|D238,D183|D918|D731|D152|D238,D152|D238|D918|D083|D183,4,7,5
+Q10,semantic,pelestarian warisan alat musik daerah agar diminati generasi muda,14,2,0.1111,D642|D510|D967|D730|D013,D806|D749|D493|D434|D661,D434|D749|D671|D642|D493,8,3,7
+Q11,semantic,peluncuran karya perdana atau kembalinya penyanyi lokal ke panggung hiburan,9,0,0.0,D009|D612|D392|D457|D171,D110|D731|D445|D549|D385,D464|D110|D927|D215|D009,1,3,1
+Q12,semantic,peran pemerintah dan kementerian mendorong ekonomi kreatif sektor musik,24,5,0.3333,D919|D493|D086|D887|D149,D919|D149|D086|D018|D887,D919|D086|D149|D887|D018,10,10,9

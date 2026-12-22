@@ -1,0 +1,49 @@
+﻿query_id,category,query,model,relevant_total,p@5,r@5,mrr@5,map@5,p@10,r@10,mrr@10,map@10,latency_ms
+Q01,topical,musik tradisional Indonesia,tfidf,11,0.8,0.36363636363636365,1.0,0.8,0.8,0.7272727272727273,1.0,0.7268253968253967,8.72
+Q01,topical,musik tradisional Indonesia,bm25,11,1.0,0.45454545454545453,1.0,1.0,0.8,0.7272727272727273,1.0,0.7434920634920634,6.0
+Q01,topical,musik tradisional Indonesia,semantic,11,0.6,0.2727272727272727,1.0,0.52,0.5,0.45454545454545453,1.0,0.36714285714285716,209.89
+Q01,topical,musik tradisional Indonesia,hybrid,11,0.8,0.36363636363636365,1.0,0.76,0.6,0.5454545454545454,1.0,0.5233333333333332,231.52
+Q02,topical,royalti lagu Indonesia,tfidf,31,1.0,0.16129032258064516,1.0,1.0,1.0,0.3225806451612903,1.0,1.0,7.86
+Q02,topical,royalti lagu Indonesia,bm25,31,1.0,0.16129032258064516,1.0,1.0,1.0,0.3225806451612903,1.0,1.0,7.35
+Q02,topical,royalti lagu Indonesia,semantic,31,1.0,0.16129032258064516,1.0,1.0,1.0,0.3225806451612903,1.0,1.0,235.4
+Q02,topical,royalti lagu Indonesia,hybrid,31,1.0,0.16129032258064516,1.0,1.0,1.0,0.3225806451612903,1.0,1.0,223.83
+Q03,topical,festival musik Indonesia,tfidf,24,1.0,0.20833333333333334,1.0,1.0,0.9,0.375,1.0,0.866388888888889,8.27
+Q03,topical,festival musik Indonesia,bm25,24,1.0,0.20833333333333334,1.0,1.0,0.9,0.375,1.0,0.866388888888889,8.28
+Q03,topical,festival musik Indonesia,semantic,24,0.6,0.125,1.0,0.42000000000000004,0.4,0.16666666666666666,1.0,0.2544444444444444,202.33
+Q03,topical,festival musik Indonesia,hybrid,24,0.6,0.125,1.0,0.6,0.6,0.25,1.0,0.4863095238095238,199.36
+Q04,topical,musik jazz Indonesia,tfidf,20,1.0,0.25,1.0,1.0,1.0,0.5,1.0,1.0,7.0
+Q04,topical,musik jazz Indonesia,bm25,20,0.8,0.2,0.5,0.5433333333333333,0.9,0.45,0.5,0.7071031746031746,5.44
+Q04,topical,musik jazz Indonesia,semantic,20,0.8,0.2,1.0,0.6433333333333333,0.8,0.4,1.0,0.6484920634920635,194.98
+Q04,topical,musik jazz Indonesia,hybrid,20,0.8,0.2,1.0,0.6433333333333333,0.9,0.45,1.0,0.7571031746031747,176.12
+Q05,topical,musik dangdut Indonesia,tfidf,16,0.8,0.25,0.5,0.5433333333333333,0.8,0.5,0.5,0.5877777777777778,6.45
+Q05,topical,musik dangdut Indonesia,bm25,16,0.8,0.25,1.0,0.71,0.8,0.5,1.0,0.6592063492063491,7.35
+Q05,topical,musik dangdut Indonesia,semantic,16,0.4,0.125,1.0,0.3,0.6,0.375,1.0,0.37269841269841264,192.78
+Q05,topical,musik dangdut Indonesia,hybrid,16,0.6,0.1875,0.5,0.35333333333333333,0.7,0.4375,0.5,0.4597619047619047,204.24
+Q06,topical,konser tur band Indonesia,tfidf,16,1.0,0.3125,1.0,1.0,1.0,0.625,1.0,1.0,8.57
+Q06,topical,konser tur band Indonesia,bm25,16,1.0,0.3125,1.0,1.0,0.8,0.5,1.0,0.8,8.08
+Q06,topical,konser tur band Indonesia,semantic,16,0.4,0.125,1.0,0.4,0.5,0.3125,1.0,0.36269841269841263,210.7
+Q06,topical,konser tur band Indonesia,hybrid,16,1.0,0.3125,1.0,1.0,0.8,0.5,1.0,0.7434920634920634,213.78
+Q07,semantic,sengketa hukum pembayaran hak cipta antara pencipta lagu dan penyanyi,tfidf,13,0.6,0.23076923076923078,0.5,0.35333333333333333,0.4,0.3076923076923077,0.5,0.22111111111111112,10.11
+Q07,semantic,sengketa hukum pembayaran hak cipta antara pencipta lagu dan penyanyi,bm25,13,0.6,0.23076923076923078,0.5,0.35333333333333333,0.5,0.38461538461538464,0.5,0.31476190476190474,10.48
+Q07,semantic,sengketa hukum pembayaran hak cipta antara pencipta lagu dan penyanyi,semantic,13,0.6,0.23076923076923078,1.0,0.52,0.5,0.38461538461538464,1.0,0.36714285714285716,247.77
+Q07,semantic,sengketa hukum pembayaran hak cipta antara pencipta lagu dan penyanyi,hybrid,13,0.6,0.23076923076923078,0.5,0.3833333333333333,0.6,0.46153846153846156,0.5,0.3738888888888888,253.36
+Q08,semantic,kendala promotor dan keterbatasan lokasi pertunjukan musik di tanah air,tfidf,12,0.8,0.3333333333333333,1.0,0.8,0.6,0.5,1.0,0.55,9.17
+Q08,semantic,kendala promotor dan keterbatasan lokasi pertunjukan musik di tanah air,bm25,12,0.8,0.3333333333333333,1.0,0.8,0.6,0.5,1.0,0.5291666666666667,8.07
+Q08,semantic,kendala promotor dan keterbatasan lokasi pertunjukan musik di tanah air,semantic,12,0.6,0.25,1.0,0.55,0.6,0.5,1.0,0.4476984126984126,165.96
+Q08,semantic,kendala promotor dan keterbatasan lokasi pertunjukan musik di tanah air,hybrid,12,0.8,0.3333333333333333,1.0,0.71,0.7,0.5833333333333334,1.0,0.5940476190476189,166.15
+Q09,semantic,pemanfaatan kecerdasan buatan dan platform digital dalam produksi distribusi lagu,tfidf,15,0.4,0.13333333333333333,1.0,0.4,0.3,0.2,1.0,0.25,7.93
+Q09,semantic,pemanfaatan kecerdasan buatan dan platform digital dalam produksi distribusi lagu,bm25,15,0.6,0.2,1.0,0.52,0.4,0.26666666666666666,1.0,0.3,4.34
+Q09,semantic,pemanfaatan kecerdasan buatan dan platform digital dalam produksi distribusi lagu,semantic,15,0.6,0.2,0.5,0.32,0.7,0.4666666666666667,0.5,0.4258333333333333,154.98
+Q09,semantic,pemanfaatan kecerdasan buatan dan platform digital dalam produksi distribusi lagu,hybrid,15,0.6,0.2,1.0,0.6,0.5,0.3333333333333333,1.0,0.4291666666666666,171.71
+Q10,semantic,pelestarian warisan alat musik daerah agar diminati generasi muda,tfidf,14,1.0,0.35714285714285715,1.0,1.0,0.9,0.6428571428571429,1.0,0.8521031746031745,8.95
+Q10,semantic,pelestarian warisan alat musik daerah agar diminati generasi muda,bm25,14,0.8,0.2857142857142857,1.0,0.8,0.8,0.5714285714285714,1.0,0.736547619047619,7.72
+Q10,semantic,pelestarian warisan alat musik daerah agar diminati generasi muda,semantic,14,0.4,0.14285714285714285,0.5,0.2,0.3,0.21428571428571427,0.5,0.13333333333333333,157.83
+Q10,semantic,pelestarian warisan alat musik daerah agar diminati generasi muda,hybrid,14,0.6,0.21428571428571427,1.0,0.55,0.7,0.5,1.0,0.5313095238095238,169.93
+Q11,semantic,peluncuran karya perdana atau kembalinya penyanyi lokal ke panggung hiburan,tfidf,9,0.2,0.1111111111111111,0.3333333333333333,0.06666666666666667,0.4,0.4444444444444444,0.3333333333333333,0.14629629629629626,11.08
+Q11,semantic,peluncuran karya perdana atau kembalinya penyanyi lokal ke panggung hiburan,bm25,9,0.0,0.0,0.0,0.0,0.1,0.1111111111111111,0.1,0.011111111111111112,9.48
+Q11,semantic,peluncuran karya perdana atau kembalinya penyanyi lokal ke panggung hiburan,semantic,9,0.2,0.1111111111111111,1.0,0.2,0.3,0.3333333333333333,1.0,0.17619047619047618,170.12
+Q11,semantic,peluncuran karya perdana atau kembalinya penyanyi lokal ke panggung hiburan,hybrid,9,0.2,0.1111111111111111,0.5,0.1,0.1,0.1111111111111111,0.5,0.05555555555555555,175.43
+Q12,semantic,peran pemerintah dan kementerian mendorong ekonomi kreatif sektor musik,tfidf,24,1.0,0.20833333333333334,1.0,1.0,1.0,0.4166666666666667,1.0,1.0,9.06
+Q12,semantic,peran pemerintah dan kementerian mendorong ekonomi kreatif sektor musik,bm25,24,1.0,0.20833333333333334,1.0,1.0,1.0,0.4166666666666667,1.0,1.0,7.85
+Q12,semantic,peran pemerintah dan kementerian mendorong ekonomi kreatif sektor musik,semantic,24,1.0,0.20833333333333334,1.0,1.0,1.0,0.4166666666666667,1.0,1.0,169.02
+Q12,semantic,peran pemerintah dan kementerian mendorong ekonomi kreatif sektor musik,hybrid,24,1.0,0.20833333333333334,1.0,1.0,0.9,0.375,1.0,0.89,169.31

@@ -1,0 +1,26 @@
+# Python & Environments
+.venv/
+__pycache__/
+*.py[cod]
+.streamlit/
+
+# Draft reports, assignment specs, & agent context
+*.docx
+Tugas_*.pdf
+tugas3_ir/Laporan_*.pdf
+PROJECT_CONTEXT.md
+docs/
+
+# Root scratch scripts & rendered PNGs
+/*.png
+/final_project_layout.py
+/inspect_colors.py
+/polish_report.py
+/repair_final_report.py
+/validate_report.py
+
+# Tugas 3 report-only images & intermediate artifacts
+tugas3_ir/artifacts/screenshots/
+tugas3_ir/artifacts/classic_index_summary.json
+tugas3_ir/evaluation/pool_candidates.csv
+tugas3_ir/evaluation/results/*.png
