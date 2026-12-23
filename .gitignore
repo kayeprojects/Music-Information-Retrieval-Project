@@ -10,6 +10,7 @@ Tugas_*.pdf
 Laporan_*.pdf
 PROJECT_CONTEXT.md
 docs/
+*.ir-doc-render
 
 # Root scratch scripts & rendered PNGs
 /*.png
