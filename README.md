@@ -82,7 +82,7 @@ Keempat model retrieval diuji pada korpus terkurasi yang identik (**974 dokumen*
 .
 ├── (2023-489) Tugas1_IR_Crawler_Musik Indonesia [ANTARA News Web].ipynb
 ├── dataset_musik_indonesia_antaranews.csv
-├── assets/                                   # Pratinjau UI dan grafik evaluasi untuk README
+├── assets/                                   # Pratinjau UI, grafik evaluasi, dan diagram arsitektur
 ├── tugas2_ir/                                # Tugas 2: Classical IR
 │   ├── src/                                  # Preprocessing, inverted index, Boolean, TF-IDF, BM25
 │   ├── evaluation/                           # Query uji dan metrik klasik
@@ -93,10 +93,10 @@ Keempat model retrieval diuji pada korpus terkurasi yang identik (**974 dokumen*
     ├── artifacts/                            # Cache embedding L2-normalized (974 x 768)
     ├── src/                                  # Corpus, baseline klasik, semantic E5, hybrid RRF, facade
     ├── evaluation/                           # 12 query, pooled ground truth, metrik & JSON API
-    ├── notebooks/                            # Jupyter Notebook executable end-to-end
+    ├── notebooks/                            # Notebook Colab-ready (10 bagian akademik, auto-clone & 6/6 test)
     ├── web/                                  # Backend FastAPI + UI Editorial Swiss/Y2K self-contained
     ├── deploy/                               # Bundle static siap deploy (Cloudflare Pages/Workers + ONNX browser)
-    ├── tests/                                # Unit tests
+    ├── tests/                                # Unit tests (6/6 lulus)
     ├── build_static_deploy.py                # Ekspor korpus, indeks klasik, & embedding f16 ke deploy/
     ├── run_pipeline.py & run_app.py          # Skrip build & launcher web lokal 1 perintah
     └── README.md
@@ -132,6 +132,9 @@ python run_pipeline.py --force
 python -m evaluation.evaluate
 python -m unittest tests.test_tugas3 -v
 ```
+
+### Notebook Google Colab (Final Source Code)
+Unggah [`tugas3_ir/notebooks/Tugas3_IR_Semantic_Hybrid_Search.ipynb`](tugas3_ir/notebooks/Tugas3_IR_Semantic_Hybrid_Search.ipynb) ke [Google Colab](https://colab.research.google.com/), lalu pilih **Runtime → Run all** (disarankan menggunakan runtime GPU T4). Sel pertama otomatis melakukan *clone* repositori GitHub ini dan memasang dependensi yang belum tersedia, kemudian menjalankan seluruh eksperimen, perbandingan Top-5, evaluasi 12 query, 3 grafik, dan 6/6 *unit test*.
 
 ### Mesin Pencari Klasik (Tugas 2)
 ```bash

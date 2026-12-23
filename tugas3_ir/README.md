@@ -37,9 +37,9 @@ tugas3_ir/
 │   ├── index.html, styles.css, app.js         # Mesin pencari client-side + Transformers.js E5-base ONNX
 │   └── _headers & vercel.json                 # Konfigurasi header no-referrer & cache
 ├── notebooks/
-│   └── Tugas3_IR_Semantic_Hybrid_Search.ipynb # Notebook end-to-end (lokal & Google Colab)
+│   └── Tugas3_IR_Semantic_Hybrid_Search.ipynb # Notebook Colab-ready (10 bagian akademik, auto-clone & 6/6 test)
 ├── tests/
-│   └── test_tugas3.py                         # Unit tests komponen inti IR
+│   └── test_tugas3.py                         # Unit tests komponen inti IR (6/6 lulus)
 ├── build_static_deploy.py                     # Ekspor artefak static untuk deployment gratis
 ├── run_pipeline.py                            # Build dataset terkurasi & embedding
 ├── run_app.py                                 # Jalankan prototipe web lokal (1 perintah)
@@ -69,6 +69,10 @@ python run_app.py
 # 5. (Opsional) Bangun ulang bundle static untuk Cloudflare Pages/Workers atau Vercel
 python build_static_deploy.py
 ```
+
+### Menjalankan di Google Colab
+
+Unggah `notebooks/Tugas3_IR_Semantic_Hybrid_Search.ipynb` ke Google Colab lalu jalankan **Runtime → Run all** (disarankan GPU T4). Sel pertama otomatis mendeteksi lingkungan Colab, melakukan `git clone` repositori proyek jika folder `src/` belum ada, dan memasang pustaka yang belum terpasang sebelum menjalankan audit korpus, perbandingan Top-5, evaluasi 12 query, visualisasi, serta 6/6 unit test.
 
 ## Model & Parameter Utama
 
