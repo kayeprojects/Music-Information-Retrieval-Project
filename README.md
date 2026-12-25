@@ -8,7 +8,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-Prototipe%20Web-0F766E?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Sentence Transformers](https://img.shields.io/badge/Model-multilingual--e5--base-FF3B1D?style=flat-square)](https://huggingface.co/intfloat/multilingual-e5-base)
 [![Korpus](https://img.shields.io/badge/Korpus-974%20Artikel%20Terkurasi-1D4ED8?style=flat-square)](https://www.antaranews.com/tag/musik-indonesia)
-[![Live Prototype](https://img.shields.io/badge/Live%20Prototype-Cloudflare%20Edge-0D0D0D?style=flat-square&logo=cloudflare&logoColor=F38020)](https://music-information-retrieval.kayeprojects.workers.dev/)
+[![Demo Web](https://img.shields.io/badge/Demo%20Web-Online-0D0D0D?style=flat-square)](https://music-information-retrieval.kayeprojects.workers.dev/)
 
 [Live Prototype](https://music-information-retrieval.kayeprojects.workers.dev/) · [Ringkasan](#ringkasan) · [Pratinjau Antarmuka](#pratinjau-antarmuka) · [Evaluasi & Grafik](#evaluasi--grafik) · [Struktur Proyek](#struktur-proyek) · [Cara Menjalankan](#cara-menjalankan)
 
@@ -95,7 +95,7 @@ Keempat model retrieval diuji pada korpus terkurasi yang identik (**974 dokumen*
     ├── evaluation/                           # 12 query, pooled ground truth, metrik & JSON API
     ├── notebooks/                            # Notebook Colab-ready (10 bagian akademik, auto-clone & 6/6 test)
     ├── web/                                  # Backend FastAPI + UI Editorial Swiss/Y2K self-contained
-    ├── deploy/                               # Bundle static siap deploy (Cloudflare Pages/Workers + ONNX browser)
+    ├── deploy/                               # Bundle antarmuka web siap deploy (indeks klasik + vektor BGE-M3 1024d)
     ├── tests/                                # Unit tests (6/6 lulus)
     ├── build_static_deploy.py                # Ekspor korpus, indeks klasik, & embedding f16 ke deploy/
     ├── run_pipeline.py & run_app.py          # Skrip build & launcher web lokal 1 perintah
@@ -106,11 +106,11 @@ Keempat model retrieval diuji pada korpus terkurasi yang identik (**974 dokumen*
 
 ## Cara Menjalankan
 
-### Prototipe Online (Live Deployment — Cloudflare Edge)
+### Prototipe Web Online
 Prototipe Tugas 3 dapat diakses langsung tanpa instalasi di:
 **https://music-information-retrieval.kayeprojects.workers.dev/**
 
-Arsitektur deployment (`tugas3_ir/worker.js` + `tugas3_ir/deploy/`) mengekspor korpus terkurasi, indeks terbalik klasik (`BM25` & `TF-IDF`), matriks embedding `974 × 1024` (`float16`), serta 12 vektor preset untuk respons instan (`<10 ms`). Untuk query bebas baru, Cloudflare Worker (`/api/embed`) menjalankan **`@cf/baai/bge-m3`** langsung di **Cloudflare Workers AI** (**0 MB download di browser**, 10.000 Neurons/hari gratis, tanpa kartu kredit atau API key eksternal) dengan *edge cache* 24 jam.
+Prototipe web (`tugas3_ir/worker.js` + `tugas3_ir/deploy/`) memuat korpus terkurasi, indeks terbalik klasik (`BM25` & `TF-IDF`), matriks embedding `974 × 1024` (`float16`), serta 12 vektor preset untuk respons cepat. Untuk query bebas baru, endpoint `/api/embed` menghasilkan vektor **`BAAI/bge-m3`** (ID model `@cf/baai/bge-m3` pada Cloudflare Workers AI) dengan *cache* 24 jam.
 
 > *Catatan:* Evaluasi offline pada tabel di atas, prototipe lokal FastAPI (`python run_app.py`), dan notebook Colab tetap menggunakan **`intfloat/multilingual-e5-base` (768d)** sesuai Laporan Final.
 

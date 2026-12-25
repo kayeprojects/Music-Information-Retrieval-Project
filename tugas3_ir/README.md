@@ -32,17 +32,18 @@ tugas3_ir/
 ├── web/
 │   ├── server.py                              # FastAPI backend API & static server
 │   └── static/                                # Editorial + Swiss/Y2K web UI (index.html, styles.css, app.js)
-├── deploy/                                    # Bundle static deployable (Cloudflare Workers AI + @cf/baai/bge-m3)
+├── deploy/                                    # Bundle antarmuka web siap deploy (BM25/TF-IDF + BAAI/bge-m3 1024d)
 │   ├── data/                                  # docs.json, classic_index.json, embeddings.f16.bin (1024d), presets, eval
-│   ├── index.html, styles.css, app.js         # Mesin pencari client-side (0 MB download model di browser)
+│   ├── logo.svg & assets/icons/               # Logo kustom & ikon ekosistem musik lokal CC0/ISC
+│   ├── index.html, styles.css, app.js         # Antarmuka pencarian 5 tampilan (Beranda, Pencarian, Bandingkan, Evaluasi, Korpus)
 │   └── _headers & vercel.json                 # Konfigurasi header no-referrer & cache
-├── worker.js & wrangler.jsonc                 # Cloudflare Worker (/api/embed -> Workers AI @cf/baai/bge-m3, 24h cache)
+├── worker.js & wrangler.jsonc                 # Endpoint /api/embed untuk BAAI/bge-m3 (@cf/baai/bge-m3 pada Cloudflare Workers AI, cache 24 jam)
 ├── build_workers_ai_embeddings.py             # Skrip pembangkit vektor 974 dok + 12 preset bge-m3 untuk deploy/
 ├── notebooks/
 │   └── Tugas3_IR_Semantic_Hybrid_Search.ipynb # Notebook Colab-ready (10 bagian akademik, auto-clone & 6/6 test)
 ├── tests/
 │   └── test_tugas3.py                         # Unit tests komponen inti IR (6/6 lulus)
-├── build_static_deploy.py                     # Ekspor artefak static untuk deployment gratis
+├── build_static_deploy.py                     # Ekspor artefak korpus & indeks klasik ke deploy/data/
 ├── run_pipeline.py                            # Build dataset terkurasi & embedding
 ├── run_app.py                                 # Jalankan prototipe web lokal (1 perintah)
 ├── Laporan_Tugas3_IR_Musik_Indonesia.pdf      # Laporan lengkap BAB I–VI + Lampiran
@@ -68,9 +69,9 @@ python -m unittest tests.test_tugas3 -v
 # 4. Jalankan prototipe web lokal (buka http://127.0.0.1:8000)
 python run_app.py
 
-# 5. (Opsional) Bangun ulang bundle static & deploy Cloudflare Workers AI (0 MB download, gratis tanpa secret)
+# 5. (Opsional) Bangun ulang artefak deploy & publikasi ke Cloudflare Workers
 python build_static_deploy.py
-python build_workers_ai_embeddings.py   # setelah worker batch-enabled aktif
+python build_workers_ai_embeddings.py
 npx wrangler deploy
 ```
 
@@ -81,6 +82,7 @@ Unggah `notebooks/Tugas3_IR_Semantic_Hybrid_Search.ipynb` ke Google Colab lalu j
 ## Model & Parameter Utama
 
 - **Model Embedding:** `intfloat/multilingual-e5-base` (Hugging Face / Sentence Transformers), 768 dimensi, panjang konteks maksimum 512 token, skema prefiks asimetris `query: ` untuk query dan `passage: ` untuk dokumen, normalisasi L2 (cosine similarity = dot product).
+- **Model Live Prototype Web:** `BAAI/bge-m3` (1024 dimensi, dijalankan melalui Cloudflare Workers AI dengan ID model `@cf/baai/bge-m3`) untuk pencarian langsung pada antarmuka web online; seluruh evaluasi resmi di laporan & notebook tetap menggunakan `intfloat/multilingual-e5-base` (768 dimensi).
 - **Metode Klasik Pembanding:** TF-IDF (`1 + ln(tf)`, `ln((N+1)/(df+1)) + 1`) + Cosine Similarity, serta BM25 (`k1 = 1.2`, `b = 0.75`, bobot judul 2×).
 - **Pengayaan (Opsi 1 — Hybrid Search):** Reciprocal Rank Fusion (RRF) menggabungkan kandidat Top-50 dari BM25 dan Semantic Search dengan konstanta `k = 60`:
   $$\text{RRF}(d) = \sum_{i \in \{\text{BM25}, \text{Semantic}\}} \frac{1}{60 + \text{rank}_i(d)}$$

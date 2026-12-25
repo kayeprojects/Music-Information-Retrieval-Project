@@ -4,60 +4,285 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230D0D0D'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23B7F34D' font-family='monospace' font-weight='700' font-size='16'%3EIR%3C/text%3E%3C/svg%3E" />
-  <title>ARSIP MUSIK INDONESIA // Modern IR Engine (Tugas 3)</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg?v=9" />
+  <title>ARSIP MUSIK INDONESIA // Modern IR Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
 </head>
 <body>
   <!-- Y2K Technical System Strip -->
   <div class="sys-strip" role="region" aria-label="Status sistem">
     <div class="sys-strip-inner">
       <div class="sys-left">
-        <span class="sys-status"><span class="sys-dot" aria-hidden="true"></span>SYS//ONLINE</span>
+        <span class="sys-status"><span class="sys-dot" aria-hidden="true"></span>ONLINE</span>
         <span class="sys-sep" aria-hidden="true">/</span>
         <span id="corpus-meta">MEMUAT METADATA KORPUS ANTARA NEWS…</span>
       </div>
       <div class="sys-right">
-        <span>TUGAS 03 · MODERN IR</span>
+        <span>MODERN IR · HYBRID RRF k=60</span>
         <span class="sys-sep" aria-hidden="true">/</span>
-        <span>RRF k=60 · WORKERS AI</span>
+        <span>BM25 + BAAI/BGE-M3 (1024D)</span>
       </div>
     </div>
   </div>
 
-  <!-- Swiss Editorial Masthead -->
+  <!-- Compact Sticky App Shell Header -->
   <header class="masthead">
     <div class="masthead-inner">
-      <div class="masthead-brand">
-        <div class="issue-tag">
-          <span class="reg-mark" aria-hidden="true">⌖</span>
-          <span>INDEX VOL.03 — ANTARA NEWS ARCHIVE</span>
-        </div>
-        <h1 class="brand-title">
-          ARSIP MUSIK <em class="brand-italic">Indonesia</em>
-        </h1>
-      </div>
+      <button type="button" class="brand-home-btn" data-route="home" aria-label="Kembali ke Beranda Arsip Musik Indonesia">
+        <span class="brand-logo" aria-hidden="true">
+          <svg class="brand-logo-svg" viewBox="0 0 40 40" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="6" fill="#0D0D0D"/>
+            <rect x="2" y="2" width="36" height="36" rx="4.5" stroke="#27272A" stroke-width="1"/>
+            <g class="logo-reticle">
+              <circle cx="19" cy="19" r="12" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.5" stroke-dasharray="46 29"/>
+              <circle cx="28.2" cy="11.2" r="2.1" fill="#FF3B1D"/>
+            </g>
+            <rect class="logo-bar bar-1" x="10.5" y="19" width="3.5" height="10" rx="1.2" fill="#FFFFFF"/>
+            <rect class="logo-bar bar-2" x="16" y="13" width="3.5" height="16" rx="1.2" fill="#B7F34D"/>
+            <rect class="logo-bar bar-3" x="21.5" y="9.5" width="3.5" height="19.5" rx="1.2" fill="#FF3B1D"/>
+            <rect class="logo-bar bar-4" x="27" y="17" width="3.5" height="12" rx="1.2" fill="#B7F34D"/>
+            <line x1="27.8" y1="27.8" x2="34.2" y2="34.2" stroke="#B7F34D" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-title">ARSIP MUSIK <em class="brand-italic">Indonesia</em></span>
+      </button>
 
-      <nav class="nav-tabs" role="tablist" aria-label="Mode antarmuka">
-        <button class="nav-tab is-active" role="tab" aria-selected="true" data-tab="search">
-          <span class="tab-num">01</span> PENCARIAN
+      <nav class="nav-tabs" role="tablist" aria-label="Navigasi aplikasi">
+        <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-route="home">
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span>Beranda</span>
         </button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-tab="compare">
-          <span class="tab-num">02</span> BANDINGKAN
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-route="search">
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="tab-num">01</span><span>Pencarian</span>
         </button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-tab="eval">
-          <span class="tab-num">03</span> EVALUASI
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-route="compare">
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
+          <span class="tab-num">02</span><span>Bandingkan</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-route="eval">
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          <span class="tab-num">03</span><span>Evaluasi</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-route="corpus">
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+          <span class="tab-num">04</span><span>Korpus</span>
         </button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- Swiss Framed Search Console -->
-    <section class="search-console" id="search-panel" aria-label="Konsol pencarian">
+    <!-- VIEW 0: SEARCH-FIRST HOME (#/) -->
+    <section class="tab-view is-active" id="view-home" role="tabpanel" aria-label="Beranda">
+      <div class="hero-shell">
+        <div class="hero-pill hero-enter" style="--delay: 0ms">
+          <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+          <span>ANTARA NEWS · 974 ARTIKEL TERKURASI · 2020–2026</span>
+          <button type="button" class="eq-toggle-btn" id="eq-toggle-btn" aria-pressed="false" aria-label="Jeda animasi spektrum" title="Jeda/putar animasi spektrum">
+            <svg class="icon" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          </button>
+        </div>
+
+        <h1 class="hero-title hero-enter" style="--delay: 45ms">
+          Telusuri arsip berita musik Indonesia berdasarkan <em>makna</em> &amp; presisi kata.
+        </h1>
+
+        <p class="hero-subtitle hero-enter" style="--delay: 90ms">
+          Bandingkan <strong>TF-IDF</strong>, <strong>BM25</strong>, <strong>Semantic BGE-M3</strong>, dan <strong>Hybrid RRF</strong> dalam satu ruang pencarian interaktif.
+        </p>
+
+        <form id="hero-form" class="hero-console hero-enter" style="--delay: 135ms" autocomplete="off">
+          <div class="hero-input-row">
+            <span class="console-prompt" aria-hidden="true">Q://</span>
+            <input
+              id="hero-query-input"
+              type="text"
+              placeholder="Coba: sengketa royalti pencipta lagu dan penyanyi…"
+              aria-label="Query pencarian beranda"
+              required
+            />
+            <button type="submit" class="btn-primary" id="hero-submit-btn">
+              <span>CARI</span>
+              <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </button>
+          </div>
+          <div class="hero-console-bar">
+            <div class="segmented segmented-compact" role="radiogroup" aria-label="Mode retrieval beranda">
+              <button type="button" class="seg-btn is-active" data-model="hybrid">HYBRID RRF</button>
+              <button type="button" class="seg-btn" data-model="semantic">SEMANTIC AI</button>
+              <button type="button" class="seg-btn" data-model="bm25">BM25</button>
+              <button type="button" class="seg-btn" data-model="tfidf">TF-IDF</button>
+            </div>
+            <span class="hero-kbd-tip">Tekan <kbd class="kbd-hint">/</kbd> untuk fokus</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Quick-Topic & Music Ecosystem Strip -->
+      <div class="topic-dock hero-enter" style="--delay: 160ms">
+        <div class="section-eyebrow">
+          <span>TOPIK &amp; EKOSISTEM PLATFORM DALAM KORPUS</span>
+          <span>KLIK UNTUK PENCARIAN HYBRID RRF →</span>
+        </div>
+
+        <div class="topic-dock-grid">
+          <button type="button" class="topic-pill" data-topic-query="spotify streaming musik indonesia">
+            <span class="topic-pill-left">
+              <img class="platform-icon" src="./assets/icons/spotify-icon.svg" width="17" height="17" alt="" aria-hidden="true" />
+              <span>Spotify</span>
+            </span>
+            <span class="topic-count">84</span>
+          </button>
+
+          <button type="button" class="topic-pill" data-topic-query="youtube video musik dan konser">
+            <span class="topic-pill-left">
+              <img class="platform-icon" src="./assets/icons/youtube-icon.svg" width="17" height="17" alt="" aria-hidden="true" />
+              <span>YouTube</span>
+            </span>
+            <span class="topic-count">99</span>
+          </button>
+
+          <button type="button" class="topic-pill" data-topic-query="musik viral tiktok penyanyi indonesia">
+            <span class="topic-pill-left">
+              <img class="platform-icon" src="./assets/icons/tiktok-icon.svg" width="17" height="17" alt="" aria-hidden="true" />
+              <span>TikTok</span>
+            </span>
+            <span class="topic-count">34</span>
+          </button>
+
+          <button type="button" class="topic-pill" data-topic-query="apple music platform streaming digital">
+            <span class="topic-pill-left">
+              <img class="platform-icon" src="./assets/icons/applemusic.svg" width="17" height="17" alt="" aria-hidden="true" />
+              <span>Apple Music</span>
+            </span>
+            <span class="topic-count">22</span>
+          </button>
+
+          <button type="button" class="topic-pill" data-topic-query="konser festival musik jakarta">
+            <span class="topic-pill-left">
+              <svg class="icon topic-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+              <span>Konser &amp; Festival</span>
+            </span>
+            <span class="topic-count">354</span>
+          </button>
+
+          <button type="button" class="topic-pill" data-topic-query="sengketa royalti hak cipta pencipta lagu">
+            <span class="topic-pill-left">
+              <svg class="icon topic-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+              <span>Royalti &amp; Hak Cipta</span>
+            </span>
+            <span class="topic-count">160</span>
+          </button>
+
+          <button type="button" class="topic-pill" data-topic-query="rilis album single baru musisi indonesia">
+            <span class="topic-pill-left">
+              <svg class="icon topic-svg-icon icon-vinyl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6 12c0-1.7.7-3.2 1.8-4.2"/><circle cx="12" cy="12" r="2"/><path d="M18 12c0 1.7-.7 3.2-1.8 4.2"/></svg>
+              <span>Album &amp; Single</span>
+            </span>
+            <span class="topic-count">303</span>
+          </button>
+
+          <button type="button" class="topic-pill" data-topic-query="musik tradisional gamelan angklung daerah">
+            <span class="topic-pill-left">
+              <svg class="icon topic-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
+              <span>Musik Tradisional</span>
+            </span>
+            <span class="topic-count">57</span>
+          </button>
+        </div>
+
+        <p class="topic-dock-note">Ikon platform merepresentasikan entitas layanan musik yang disebut dalam arsip berita ANTARA News (penggunaan nominatif, bukan afiliasi).</p>
+      </div>
+
+      <!-- Research Showcase Cards (Real Findings -> Direct Workspace Links) -->
+      <div class="home-section hero-enter" style="--delay: 180ms">
+        <div class="section-eyebrow">
+          <span>COBA KASUS TEMUAN RISET</span>
+          <span>KLIK KARTU UNTUK MEMBUKA WORKSPACE →</span>
+        </div>
+
+        <div class="showcase-grid">
+          <button type="button" class="showcase-card" data-showcase="q11">
+            <div class="showcase-card-top">
+              <span class="tag-badge sem-only">Q11 · PARAFRASE</span>
+              <span class="showcase-icon" aria-hidden="true">
+                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg>
+              </span>
+            </div>
+            <h2 class="showcase-title">Overlap Top-10: 0 dari 10 (Jaccard 0,00)</h2>
+            <p class="showcase-desc">BM25 gagal di Top-5 untuk “kembalinya penyanyi lokal”, sementara Semantic menemukan berita <em>comeback</em> Mahalini di posisi #1.</p>
+            <div class="showcase-cta">
+              <span>Buka Perbandingan</span>
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+          </button>
+
+          <button type="button" class="showcase-card" data-showcase="q07">
+            <div class="showcase-card-top">
+              <span class="tag-badge shared">Q07 · HYBRID RRF</span>
+              <span class="showcase-icon" aria-hidden="true">
+                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+              </span>
+            </div>
+            <h2 class="showcase-title">Sengketa hak cipta pencipta &amp; penyanyi</h2>
+            <p class="showcase-desc">Amati cara RRF (<code>k=60</code>) memadukan ketajaman istilah hukum BM25 dengan kedekatan konteks vektor pada gugatan UU Hak Cipta.</p>
+            <div class="showcase-cta">
+              <span>Jalankan Hybrid RRF</span>
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+          </button>
+
+          <button type="button" class="showcase-card" data-showcase="eval">
+            <div class="showcase-card-top">
+              <span class="tag-badge bm25-only">EVALUASI · 12 QUERY</span>
+              <span class="showcase-icon" aria-hidden="true">
+                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+              </span>
+            </div>
+            <h2 class="showcase-title">MRR@10 0,917 vs MAP@10 0,683</h2>
+            <p class="showcase-desc">Tidak ada satu model yang selalu menang. Lihat grafik kontras performa query topikal vs parafrase di 357 pasangan ground truth.</p>
+            <div class="showcase-cta">
+              <span>Lihat Dashboard Evaluasi</span>
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Clickable Corpus Telemetry Strip -->
+      <button type="button" class="corpus-strip hero-enter" style="--delay: 225ms" data-route="corpus">
+        <div class="corpus-strip-metrics">
+          <div class="cs-item">
+            <span class="cs-value">974</span>
+            <span class="cs-label">Artikel terkurasi</span>
+          </div>
+          <div class="cs-item">
+            <span class="cs-value">2020–26</span>
+            <span class="cs-label">Rentang arsip</span>
+          </div>
+          <div class="cs-item">
+            <span class="cs-value">4 Model</span>
+            <span class="cs-label">Klasik · AI · Hybrid</span>
+          </div>
+          <div class="cs-item">
+            <span class="cs-value">1.024d</span>
+            <span class="cs-label">Vektor BGE-M3</span>
+          </div>
+        </div>
+        <span class="corpus-strip-cta">
+          <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+          <span>Jelajahi Korpus</span>
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </button>
+    </section>
+
+    <!-- SHARED WORKSPACE SEARCH CONSOLE (shown only on #/search and #/compare) -->
+    <section class="search-console" id="search-panel" aria-label="Konsol pencarian" hidden>
       <form id="search-form" class="search-form" autocomplete="off">
         <div class="console-input-row">
           <span class="console-prompt" aria-hidden="true">Q://</span>
@@ -68,8 +293,14 @@
             aria-label="Query pencarian"
             required
           />
+          <button type="button" class="clear-btn" id="clear-query-btn" aria-label="Hapus query" hidden>
+            <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
           <kbd class="kbd-hint" title="Tekan / untuk fokus">/</kbd>
-          <button type="submit" class="btn-primary" id="submit-btn">CARI ↗</button>
+          <button type="submit" class="btn-primary" id="submit-btn">
+            <span>CARI</span>
+            <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+          </button>
         </div>
 
         <div class="console-controls">
@@ -84,7 +315,7 @@
           </div>
 
           <div class="control-block control-block-right">
-            <label class="control-label" for="topk-select">LIMIT HASIL</label>
+            <label class="control-label" for="topk-select">LIMIT</label>
             <select id="topk-select" class="select-input">
               <option value="5">TOP 05</option>
               <option value="10" selected>TOP 10</option>
@@ -95,43 +326,92 @@
         </div>
       </form>
 
-      <div class="samples-bar">
-        <span class="samples-label">PRESET QUERY</span>
-        <div class="samples-list" id="sample-chips"></div>
+      <div class="samples-bar samples-bar-inline">
+        <span class="samples-label">PRESET</span>
+        <div class="samples-list samples-scroll" id="sample-chips"></div>
       </div>
     </section>
 
-    <!-- TAB 01: SINGLE SEARCH -->
-    <section class="tab-view is-active" id="view-search" role="tabpanel">
-      <div class="result-meta-bar" id="search-meta" hidden>
-        <div id="search-meta-text"></div>
-        <div class="meta-hint" id="search-meta-hint"></div>
-      </div>
-      <div id="search-results" class="results-ledger">
-        <div class="empty-state">
-          <div class="empty-kicker">READY // VECTOR + LEXICAL ENGINE</div>
-          <h2>Telusuri arsip berita musik Indonesia berdasarkan <em>makna</em> dan presisi kata.</h2>
-          <p>Pilih salah satu preset query di atas atau ketik pertanyaan konseptual untuk mengamati cara <strong>Hybrid RRF</strong> memadukan ketepatan leksikal <strong>BM25</strong> dengan kedekatan kosinus vektor <strong>@cf/baai/bge-m3</strong> (Cloudflare Workers AI · 0 MB download).</p>
+    <!-- VIEW 01: SEARCH WORKSPACE (2-Column + Sticky Inspector Rail) -->
+    <section class="tab-view" id="view-search" role="tabpanel" hidden>
+      <div class="search-workspace">
+        <div class="search-main">
+          <div class="result-meta-bar" id="search-meta" hidden>
+            <div id="search-meta-text"></div>
+            <div class="meta-hint" id="search-meta-hint"></div>
+          </div>
+          <div id="search-results" class="results-ledger">
+            <div class="empty-state">
+              <div class="empty-kicker">SIAP // PENCARIAN VEKTOR &amp; LEKSIKAL</div>
+              <h2>Telusuri arsip berita musik Indonesia berdasarkan <em>makna</em> dan presisi kata.</h2>
+              <p>Pilih salah satu preset query atau ketik pertanyaan konseptual untuk mengamati cara <strong>Hybrid RRF</strong> memadukan ketepatan leksikal <strong>BM25</strong> dengan kedekatan kosinus vektor <strong>BAAI/bge-m3</strong>.</p>
+            </div>
+          </div>
         </div>
+
+        <aside class="search-rail" aria-label="Filter dan inspektor hasil">
+          <div class="rail-card">
+            <div class="rail-card-head">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              <span>FILTER TAHUN TERBIT</span>
+            </div>
+            <div class="year-pills" id="year-filters">
+              <button type="button" class="year-pill is-active" data-year="all">Semua</button>
+              <button type="button" class="year-pill" data-year="2026">2026</button>
+              <button type="button" class="year-pill" data-year="2025">2025</button>
+              <button type="button" class="year-pill" data-year="2024">2024</button>
+              <button type="button" class="year-pill" data-year="2020-2023">2020–23</button>
+            </div>
+          </div>
+
+          <div class="rail-card">
+            <div class="rail-card-head">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+              <span>SEBARAN SKOR TOP-K</span>
+            </div>
+            <div id="score-dist" class="score-dist-list">
+              <div class="rail-empty">Jalankan pencarian untuk melihat distribusi skor.</div>
+            </div>
+            <button type="button" class="btn-rail-action" id="copy-results-btn" disabled>
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>Salin Ringkasan</span>
+            </button>
+          </div>
+
+          <div class="rail-card">
+            <div class="rail-card-head">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+              <span>PRESET KUERI CEPAT</span>
+            </div>
+            <div id="rail-presets" class="rail-presets-list"></div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- TAB 02: SIDE-BY-SIDE COMPARE -->
+    <!-- VIEW 02: SIDE-BY-SIDE COMPARE -->
     <section class="tab-view" id="view-compare" role="tabpanel" hidden>
       <div class="compare-summary" id="compare-summary" hidden></div>
       <div class="compare-grid" id="compare-grid">
         <div class="empty-state full-span">
-          <div class="empty-kicker">MATRIX // 3-LANE COMPARISON</div>
+          <div class="empty-kicker">PERBANDINGAN // 3 MODEL SERENTAK</div>
           <h2>Bandingkan <em>BM25</em> vs <em>Semantic BGE-M3</em> vs <em>Hybrid RRF</em> secara serentak.</h2>
-          <p>Masukkan query parafrase atau topikal lalu tekan <strong>CARI ↗</strong> untuk memetakan pergeseran peringkat, indeks overlap Jaccard, dan kontribusi fusi RRF secara langsung.</p>
+          <p>Masukkan query parafrase atau topikal lalu tekan <strong>CARI</strong> untuk memetakan pergeseran peringkat, indeks overlap Jaccard, dan kontribusi fusi RRF secara langsung.</p>
         </div>
       </div>
     </section>
 
-    <!-- TAB 03: EVALUATION DASHBOARD -->
+    <!-- VIEW 03: EVALUATION DASHBOARD -->
     <section class="tab-view" id="view-eval" role="tabpanel" hidden>
       <div id="eval-content" class="eval-layout">
         <div class="empty-state">Memuat data evaluasi 12 query…</div>
+      </div>
+    </section>
+
+    <!-- VIEW 04: CORPUS EXPLORER -->
+    <section class="tab-view" id="view-corpus" role="tabpanel" hidden>
+      <div id="corpus-content" class="corpus-layout">
+        <div class="empty-state">Memuat indeks arsip 974 artikel…</div>
       </div>
     </section>
   </main>
@@ -141,10 +421,13 @@
   <aside class="drawer" id="doc-drawer" aria-hidden="true" aria-labelledby="drawer-title">
     <div class="drawer-header">
       <div class="drawer-id-group">
-        <span class="reg-mark" aria-hidden="true">+</span>
+        <svg class="icon drawer-head-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
         <span class="mono-tag" id="drawer-doc-id">DOC//000</span>
       </div>
-      <button type="button" class="btn-icon" id="drawer-close" aria-label="Tutup panel artikel">ESC ✕</button>
+      <button type="button" class="btn-icon" id="drawer-close" aria-label="Tutup panel artikel">
+        <span>ESC</span>
+        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
     </div>
     <div class="drawer-body">
       <h2 id="drawer-title" class="drawer-title"></h2>
@@ -152,17 +435,20 @@
       <div class="drawer-text" id="drawer-text"></div>
     </div>
     <div class="drawer-footer">
-      <a id="drawer-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary">BUKA ARTIKEL ASLI ANTARA NEWS ↗</a>
+      <a id="drawer-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+        <span>BUKA ARTIKEL ASLI ANTARA NEWS</span>
+        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      </a>
     </div>
   </aside>
 
   <footer class="footer">
     <div class="footer-inner">
-      <span>TUGAS 03 — TEMU KEMBALI INFORMASI MODERN · ANTARA NEWS MUSIK INDONESIA</span>
+      <span>TEMU KEMBALI INFORMASI MODERN · ARSIP BERITA MUSIK INDONESIA (ANTARA NEWS) · IKON CC0/ISC</span>
       <span>CATATAN: SEMANTIC SEARCH MENGHITUNG KEDEKATAN VEKTOR (COSINE SIMILARITY), BUKAN PEMAHAMAN MAKNA MANUSIA.</span>
     </div>
   </footer>
 
-  <script type="module" src="./app.js?v=7"></script>
+  <script type="module" src="./app.js?v=11"></script>
 </body>
 </html>
