@@ -219,6 +219,8 @@ class StaticIREngine {
     this.meta = null;
     this.presets = [];
     this.presetVecMap = new Map();
+    this.queryVecCache = new Map();
+    this.serverApiDisabled = false;
     this.evalPayload = null;
     this.onnxExtractor = null;
     this.onnxLoading = null;
@@ -314,17 +316,59 @@ class StaticIREngine {
     return scored.slice(0, topK).map(([score, idx], i) => this._formatDoc(idx, score, i + 1, "bm25", tokens));
   }
 
+  async _encodeViaServerApi(query) {
+    if (this.serverApiDisabled) return null;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const res = await fetch("./api/embed", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query }),
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        // Permanently skip server API during this session if pure static host (404/405) or unconfigured (503)
+        if (res.status === 404 || res.status === 405 || res.status === 503) {
+          this.serverApiDisabled = true;
+        }
+        return null;
+      }
+      const data = await res.json();
+      if (!Array.isArray(data?.vector) || data.vector.length !== this.dim) {
+        return null;
+      }
+      return new Float32Array(data.vector);
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async encodeQueryVector(query, onProgress) {
     const key = normalizeQueryKey(query);
     if (this.presetVecMap.has(key)) {
       return { vec: this.presetVecMap.get(key), source: "preset" };
     }
+    if (this.queryVecCache.has(key)) {
+      return { vec: this.queryVecCache.get(key), source: "cache" };
+    }
+
+    // Tier 2: Fast server-side HF Inference API via Cloudflare Worker (0 MB browser download)
+    const serverVec = await this._encodeViaServerApi(query);
+    if (serverVec) {
+      this.queryVecCache.set(key, serverVec);
+      return { vec: serverVec, source: "hf-api" };
+    }
+
+    // Tier 3: Automatic browser ONNX fallback if server API is unavailable or quota-limited
     if (!this.onnxExtractor) {
       if (!this.onnxLoading) {
         this.onnxLoading = (async () => {
           try {
             const TF_DIST = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1/dist/";
-            onProgress?.("MENGUNDUH TRANSFORMERS.JS & E5-BASE ONNX (1× CACHE)…", 5);
+            onProgress?.("SERVER API TIDAK TERSEDIA — FALLBACK BROWSER ONNX (1× CACHE)…", 5);
             const { pipeline, env } = await import(`${TF_DIST}transformers.min.js`);
             env.allowLocalModels = false;
             env.useBrowserCache = true;
@@ -355,6 +399,7 @@ class StaticIREngine {
     const clean = String(query).replace(/\s+/g, " ").trim();
     const out = await this.onnxExtractor(`query: ${clean}`, { pooling: "mean", normalize: true });
     const vec = new Float32Array(out.data);
+    this.queryVecCache.set(key, vec);
     return { vec, source: "browser-onnx" };
   }
 
@@ -609,11 +654,16 @@ async function runSearch(query) {
 
     els.searchMeta.hidden = false;
     els.searchMetaText.innerHTML = `HIT ${pad2(data.total)} // QUERY “${esc(data.query)}” · ${MODEL_LABELS[data.model].toUpperCase()} · ${data.latency_ms} MS`;
+    const sourceBadge =
+      data.encoder_source === "preset" ? "INSTANT"
+      : data.encoder_source === "cache" ? "CACHED"
+      : data.encoder_source === "hf-api" ? "HF API · 0 MB"
+      : "BROWSER ONNX";
     els.searchMetaHint.textContent =
       data.model === "hybrid"
-        ? `FUSION: RRF(k=60) BM25 + E5-BASE (${data.encoder_source === "preset" ? "INSTANT" : "ONNX"})`
+        ? `FUSION: RRF(k=60) BM25 + E5-BASE (${sourceBadge})`
         : data.model === "semantic"
-        ? `METRIC: COSINE SIMILARITY (${data.encoder_source === "preset" ? "PRECOMPUTED Q" : "BROWSER ONNX"})`
+        ? `METRIC: COSINE SIMILARITY (${sourceBadge})`
         : "METRIC: LEXICAL TOKEN WEIGHTING";
 
     if (!data.results.length) {

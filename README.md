@@ -110,7 +110,7 @@ Keempat model retrieval diuji pada korpus terkurasi yang identik (**974 dokumen*
 Prototipe Tugas 3 dapat diakses langsung tanpa instalasi di:
 **https://music-information-retrieval.kayeprojects.workers.dev/**
 
-Arsitektur static (`tugas3_ir/deploy/`, 5,99 MB) mengekspor korpus terkurasi, indeks terbalik klasik (`BM25` & `TF-IDF`), matriks embedding `974 × 768` (`float16`), serta 12 vektor preset untuk respons instan (`<10 ms`), dan menjalankan **`Xenova/multilingual-e5-base` (ONNX `q8`)** langsung di browser melalui `Transformers.js` untuk query bebas baru.
+Arsitektur deployment (`tugas3_ir/worker.js` + `tugas3_ir/deploy/`, 5,99 MB) mengekspor korpus terkurasi, indeks terbalik klasik (`BM25` & `TF-IDF`), matriks embedding `974 × 768` (`float16`), serta 12 vektor preset untuk respons instan (`<10 ms`). Untuk query bebas baru, Cloudflare Worker (`/api/embed`) meneruskan encoding ke **Hugging Face Inference API (`intfloat/multilingual-e5-base`, 0 MB download di browser)** dengan *edge cache* 24 jam, serta otomatis melakukan *fallback* ke **`Xenova/multilingual-e5-base` (ONNX `q8`)** di browser apabila API tidak tersedia.
 
 Untuk membangun ulang bundle static:
 ```bash

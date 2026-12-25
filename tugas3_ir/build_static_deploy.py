@@ -107,7 +107,7 @@ def export_static_data() -> None:
         "embedding_dim": int(engine.semantic.embeddings.shape[1]),
         "bm25_params": {"k1": engine.classic.k1, "b": engine.classic.b},
         "rrf_params": {"k": engine.rrf_k, "candidate_k": engine.rrf_candidate_k},
-        "runtime": "STATIC EDGE + BROWSER ONNX",
+        "runtime": "CLOUDFLARE EDGE + HF API",
     }
     (DATA_DIR / "meta.json").write_text(
         json.dumps(meta_payload, ensure_ascii=False, indent=2),
@@ -122,8 +122,8 @@ def export_static_data() -> None:
             '<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <meta name="referrer" content="no-referrer" />',
         )
     html = html.replace('href="/static/styles.css"', 'href="./styles.css"')
-    html = html.replace('src="/static/app.js"', 'type="module" src="./app.js?v=4"')
-    html = html.replace("<span>RRF k=60 · COSINE</span>", "<span>RRF k=60 · ONNX v4</span>")
+    html = html.replace('src="/static/app.js"', 'type="module" src="./app.js?v=5"')
+    html = html.replace("<span>RRF k=60 · COSINE</span>", "<span>RRF k=60 · HF API</span>")
     (DEPLOY_DIR / "index.html").write_text(html, encoding="utf-8")
     shutil.copyfile(STATIC_SRC / "styles.css", DEPLOY_DIR / "styles.css")
 

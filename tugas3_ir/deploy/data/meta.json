@@ -13,5 +13,5 @@
     "k": 60,
     "candidate_k": 50
   },
-  "runtime": "STATIC EDGE + BROWSER ONNX"
+  "runtime": "CLOUDFLARE EDGE + HF API"
 }

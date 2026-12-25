@@ -1,0 +1,10 @@
+{
+  "name": "music-information-retrieval",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./deploy",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}

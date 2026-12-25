@@ -32,10 +32,11 @@ tugas3_ir/
 ├── web/
 │   ├── server.py                              # FastAPI backend API & static server
 │   └── static/                                # Editorial + Swiss/Y2K web UI (index.html, styles.css, app.js)
-├── deploy/                                    # Bundle static deployable (Cloudflare / Vercel + ONNX browser)
+├── deploy/                                    # Bundle static deployable (Cloudflare Workers + HF API / ONNX fallback)
 │   ├── data/                                  # docs.json, classic_index.json, embeddings.f16.bin, presets, eval
-│   ├── index.html, styles.css, app.js         # Mesin pencari client-side + Transformers.js E5-base ONNX
+│   ├── index.html, styles.css, app.js         # Mesin pencari client-side + HF Inference API (0 MB) & ONNX fallback
 │   └── _headers & vercel.json                 # Konfigurasi header no-referrer & cache
+├── worker.js & wrangler.jsonc                 # Cloudflare Worker proxy (/api/embed -> HF warm E5-base, 24h edge cache)
 ├── notebooks/
 │   └── Tugas3_IR_Semantic_Hybrid_Search.ipynb # Notebook Colab-ready (10 bagian akademik, auto-clone & 6/6 test)
 ├── tests/
@@ -66,8 +67,13 @@ python -m unittest tests.test_tugas3 -v
 # 4. Jalankan prototipe web lokal (buka http://127.0.0.1:8000)
 python run_app.py
 
-# 5. (Opsional) Bangun ulang bundle static untuk Cloudflare Pages/Workers atau Vercel
+# 5. (Opsional) Bangun ulang bundle static untuk Cloudflare Workers
 python build_static_deploy.py
+
+# 6. (Opsional) Deploy Cloudflare Worker (0 MB download via HF Inference API)
+# Tambahkan secret HF_TOKEN (fine-grained token dengan izin Inference Providers) di Cloudflare Dashboard / Wrangler:
+npx wrangler secret put HF_TOKEN
+npx wrangler deploy
 ```
 
 ### Menjalankan di Google Colab
