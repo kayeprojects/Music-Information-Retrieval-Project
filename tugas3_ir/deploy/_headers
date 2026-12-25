@@ -8,5 +8,7 @@
   Cache-Control: no-cache
 /styles.css
   Cache-Control: no-cache
+/data/meta.json
+  Cache-Control: no-cache
 /data/*
   Cache-Control: public, max-age=86400

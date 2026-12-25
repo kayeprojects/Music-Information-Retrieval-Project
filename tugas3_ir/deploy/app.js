@@ -225,13 +225,14 @@ class StaticIREngine {
 
   async init(onStatus) {
     onStatus("MEMUAT KORPUS & VEKTOR STATIS…");
+    const v = "bge-m3-v1";
     const [docsRes, classicRes, embRes, presetRes, metaRes, evalRes] = await Promise.all([
-      fetch("./data/docs.json"),
-      fetch("./data/classic_index.json"),
-      fetch("./data/embeddings.f16.bin"),
-      fetch("./data/preset_queries.json"),
-      fetch("./data/meta.json"),
-      fetch("./data/eval_payload.json"),
+      fetch(`./data/docs.json?v=${v}`),
+      fetch(`./data/classic_index.json?v=${v}`),
+      fetch(`./data/embeddings.f16.bin?v=${v}`),
+      fetch(`./data/preset_queries.json?v=${v}`),
+      fetch(`./data/meta.json?v=${v}`, { cache: "no-cache" }),
+      fetch(`./data/eval_payload.json?v=${v}`),
     ]);
     this.docs = await docsRes.json();
     for (const d of this.docs) this.docById.set(d.id, d);
