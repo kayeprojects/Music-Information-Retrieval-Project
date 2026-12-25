@@ -110,7 +110,9 @@ Keempat model retrieval diuji pada korpus terkurasi yang identik (**974 dokumen*
 Prototipe Tugas 3 dapat diakses langsung tanpa instalasi di:
 **https://music-information-retrieval.kayeprojects.workers.dev/**
 
-Arsitektur deployment (`tugas3_ir/worker.js` + `tugas3_ir/deploy/`, 5,99 MB) mengekspor korpus terkurasi, indeks terbalik klasik (`BM25` & `TF-IDF`), matriks embedding `974 × 768` (`float16`), serta 12 vektor preset untuk respons instan (`<10 ms`). Untuk query bebas baru, Cloudflare Worker (`/api/embed`) meneruskan encoding ke **Hugging Face Inference API (`intfloat/multilingual-e5-base`, 0 MB download di browser)** dengan *edge cache* 24 jam, serta otomatis melakukan *fallback* ke **`Xenova/multilingual-e5-base` (ONNX `q8`)** di browser apabila API tidak tersedia.
+Arsitektur deployment (`tugas3_ir/worker.js` + `tugas3_ir/deploy/`) mengekspor korpus terkurasi, indeks terbalik klasik (`BM25` & `TF-IDF`), matriks embedding `974 × 1024` (`float16`), serta 12 vektor preset untuk respons instan (`<10 ms`). Untuk query bebas baru, Cloudflare Worker (`/api/embed`) menjalankan **`@cf/baai/bge-m3`** langsung di **Cloudflare Workers AI** (**0 MB download di browser**, 10.000 Neurons/hari gratis, tanpa kartu kredit atau API key eksternal) dengan *edge cache* 24 jam.
+
+> *Catatan:* Evaluasi offline pada tabel di atas, prototipe lokal FastAPI (`python run_app.py`), dan notebook Colab tetap menggunakan **`intfloat/multilingual-e5-base` (768d)** sesuai Laporan Final.
 
 Untuk membangun ulang bundle static:
 ```bash

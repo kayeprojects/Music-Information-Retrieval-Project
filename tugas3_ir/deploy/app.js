@@ -1,6 +1,6 @@
 /**
- * Tugas 3 — Static Browser IR Engine (BM25 + TF-IDF + Precomputed/Live ONNX E5-base + Hybrid RRF)
- * Zero backend required: deployable on Cloudflare Pages, Vercel, or GitHub Pages.
+ * Tugas 3 — Cloudflare Workers AI IR Engine (BM25 + TF-IDF + @cf/baai/bge-m3 + Hybrid RRF)
+ * 0 MB browser model download: custom queries are embedded server-side on Cloudflare Workers AI.
  */
 
 const STOPWORDS = new Set(
@@ -215,15 +215,12 @@ class StaticIREngine {
     this.docById = new Map();
     this.classic = null;
     this.embeddings = null;
-    this.dim = 768;
+    this.dim = 1024;
     this.meta = null;
     this.presets = [];
     this.presetVecMap = new Map();
     this.queryVecCache = new Map();
-    this.serverApiDisabled = false;
     this.evalPayload = null;
-    this.onnxExtractor = null;
-    this.onnxLoading = null;
   }
 
   async init(onStatus) {
@@ -245,7 +242,7 @@ class StaticIREngine {
       this.presetVecMap.set(normalizeQueryKey(p.query), new Float32Array(p.vec));
     }
     this.meta = await metaRes.json();
-    this.dim = this.meta.embedding_dim || 768;
+    this.dim = this.meta.embedding_dim || 1024;
     if (evalRes.ok) {
       this.evalPayload = await evalRes.json();
     }
@@ -316,37 +313,7 @@ class StaticIREngine {
     return scored.slice(0, topK).map(([score, idx], i) => this._formatDoc(idx, score, i + 1, "bm25", tokens));
   }
 
-  async _encodeViaServerApi(query) {
-    if (this.serverApiDisabled) return null;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
-    try {
-      const res = await fetch("./api/embed", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query }),
-        signal: controller.signal,
-      });
-      if (!res.ok) {
-        // Permanently skip server API during this session if pure static host (404/405) or unconfigured (503)
-        if (res.status === 404 || res.status === 405 || res.status === 503) {
-          this.serverApiDisabled = true;
-        }
-        return null;
-      }
-      const data = await res.json();
-      if (!Array.isArray(data?.vector) || data.vector.length !== this.dim) {
-        return null;
-      }
-      return new Float32Array(data.vector);
-    } catch {
-      return null;
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  async encodeQueryVector(query, onProgress) {
+  async encodeQueryVector(query) {
     const key = normalizeQueryKey(query);
     if (this.presetVecMap.has(key)) {
       return { vec: this.presetVecMap.get(key), source: "preset" };
@@ -355,52 +322,33 @@ class StaticIREngine {
       return { vec: this.queryVecCache.get(key), source: "cache" };
     }
 
-    // Tier 2: Fast server-side HF Inference API via Cloudflare Worker (0 MB browser download)
-    const serverVec = await this._encodeViaServerApi(query);
-    if (serverVec) {
-      this.queryVecCache.set(key, serverVec);
-      return { vec: serverVec, source: "hf-api" };
-    }
-
-    // Tier 3: Automatic browser ONNX fallback if server API is unavailable or quota-limited
-    if (!this.onnxExtractor) {
-      if (!this.onnxLoading) {
-        this.onnxLoading = (async () => {
-          try {
-            const TF_DIST = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1/dist/";
-            onProgress?.("SERVER API TIDAK TERSEDIA — FALLBACK BROWSER ONNX (1× CACHE)…", 5);
-            const { pipeline, env } = await import(`${TF_DIST}transformers.min.js`);
-            env.allowLocalModels = false;
-            env.useBrowserCache = true;
-            if (env.backends?.onnx?.wasm) {
-              env.backends.onnx.wasm.wasmPaths = TF_DIST;
-              env.backends.onnx.wasm.numThreads = 1;
-            }
-            const modelId = this.meta.onnx_model || "Xenova/multilingual-e5-base";
-            this.onnxExtractor = await pipeline("feature-extraction", modelId, {
-              dtype: "q8",
-              device: "wasm",
-              progress_callback: (p) => {
-                if (p && typeof p.progress === "number") {
-                  const pct = Math.round(p.progress);
-                  onProgress?.(`LOADING E5-BASE ONNX [${pct}%] — ${p.file || ""}`, pct);
-                }
-              },
-            });
-            return this.onnxExtractor;
-          } catch (err) {
-            this.onnxLoading = null;
-            throw err;
-          }
-        })();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const res = await fetch("./api/embed", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query }),
+        signal: controller.signal,
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        throw new Error(data?.error || `HTTP ${res.status}`);
       }
-      await this.onnxLoading;
+      if (!Array.isArray(data?.vector) || data.vector.length !== this.dim) {
+        throw new Error(`Invalid vector shape from /api/embed (expected ${this.dim}d)`);
+      }
+      const vec = new Float32Array(data.vector);
+      this.queryVecCache.set(key, vec);
+      return { vec, source: "workers-ai" };
+    } catch (err) {
+      if (err?.name === "AbortError") {
+        throw new Error("Waktu tunggu Workers AI habis (timeout 15 detik). Silakan coba lagi.");
+      }
+      throw err;
+    } finally {
+      clearTimeout(timer);
     }
-    const clean = String(query).replace(/\s+/g, " ").trim();
-    const out = await this.onnxExtractor(`query: ${clean}`, { pooling: "mean", normalize: true });
-    const vec = new Float32Array(out.data);
-    this.queryVecCache.set(key, vec);
-    return { vec, source: "browser-onnx" };
   }
 
   searchByVector(qVec, topK = 10, queryText = "") {
@@ -569,7 +517,7 @@ const els = {
 const MODEL_LABELS = {
   tfidf: "TF-IDF + Cosine",
   bm25: "BM25",
-  semantic: "Semantic (E5-base)",
+  semantic: "Semantic (BGE-M3)",
   hybrid: "Hybrid (RRF)",
 };
 
@@ -628,7 +576,7 @@ function renderRrfStack(item) {
   return `
     <div class="rrf-stack">
       <div class="rrf-chip"><span>BM25 RANK</span><strong>${b ? "#" + pad2(b.rank) : "—"}</strong></div>
-      <div class="rrf-chip"><span>E5 SEMANTIC</span><strong>${s ? "#" + pad2(s.rank) + " · " + s.score.toFixed(3) : "—"}</strong></div>
+      <div class="rrf-chip"><span>BGE-M3 SEM</span><strong>${s ? "#" + pad2(s.rank) + " · " + s.score.toFixed(3) : "—"}</strong></div>
     </div>`;
 }
 
@@ -646,10 +594,7 @@ async function runSearch(query) {
   els.submitBtn.disabled = true;
   els.submitBtn.textContent = "SCAN…";
   try {
-    const data = await engine.search(query, state.model, state.topK, (msg, pct) => {
-      els.corpusMeta.textContent = msg;
-      els.searchResults.innerHTML = `<div class="empty-state"><div class="empty-kicker">INITIALIZING BROWSER ONNX // 1× CACHE</div><h2>Memuat encoder <em>multilingual-e5-base</em> (quantized int8)…</h2><p>${esc(msg)}${typeof pct === "number" ? ` (${pct}%)` : ""}</p><div class="score-meter" style="max-width:420px;margin-top:14px;height:8px"><div class="score-meter-fill semantic" style="width:${Math.max(5, pct || 5)}%"></div></div></div>`;
-    });
+    const data = await engine.search(query, state.model, state.topK);
     els.corpusMeta.textContent = defaultMetaLine();
 
     els.searchMeta.hidden = false;
@@ -657,17 +602,17 @@ async function runSearch(query) {
     const sourceBadge =
       data.encoder_source === "preset" ? "INSTANT"
       : data.encoder_source === "cache" ? "CACHED"
-      : data.encoder_source === "hf-api" ? "HF API · 0 MB"
-      : "BROWSER ONNX";
+      : data.encoder_source === "workers-ai" ? "WORKERS AI · 0 MB"
+      : "LEXICAL";
     els.searchMetaHint.textContent =
       data.model === "hybrid"
-        ? `FUSION: RRF(k=60) BM25 + E5-BASE (${sourceBadge})`
+        ? `FUSION: RRF(k=60) BM25 + BGE-M3 (${sourceBadge})`
         : data.model === "semantic"
         ? `METRIC: COSINE SIMILARITY (${sourceBadge})`
         : "METRIC: LEXICAL TOKEN WEIGHTING";
 
     if (!data.results.length) {
-      els.searchResults.innerHTML = `<div class="empty-state"><div class="empty-kicker">0 HITS // NO MATCH</div><h2>Tidak ditemukan dokumen yang cocok.</h2><p>Coba istilah berbeda atau aktifkan mode <strong>SEMANTIC E5</strong> / <strong>HYBRID RRF</strong> untuk pencocokan berbasis kedekatan vektor.</p></div>`;
+      els.searchResults.innerHTML = `<div class="empty-state"><div class="empty-kicker">0 HITS // NO MATCH</div><h2>Tidak ditemukan dokumen yang cocok.</h2><p>Coba istilah berbeda atau aktifkan mode <strong>SEMANTIC AI</strong> / <strong>HYBRID RRF</strong> untuk pencocokan berbasis kedekatan vektor.</p></div>`;
       return;
     }
 
@@ -713,7 +658,7 @@ async function runSearch(query) {
     bindDocButtons(els.searchResults);
   } catch (err) {
     els.corpusMeta.textContent = defaultMetaLine();
-    els.searchResults.innerHTML = `<div class="empty-state"><div class="empty-kicker">ENCODER ERROR</div><h2>Gagal menjalankan Semantic encoder di browser.</h2><p>${esc(err?.message || err)}. Coba mode <strong>BM25</strong> atau pilih salah satu <strong>Preset Query</strong>.</p></div>`;
+    els.searchResults.innerHTML = `<div class="empty-state"><div class="empty-kicker">ENCODER ERROR</div><h2>Gagal menjalankan Semantic encoder (Workers AI).</h2><p>${esc(err?.message || err)}. Coba mode <strong>BM25</strong> atau pilih salah satu <strong>Preset Query</strong>.</p></div>`;
   } finally {
     els.submitBtn.disabled = false;
     els.submitBtn.textContent = "CARI ↗";
@@ -727,10 +672,7 @@ async function runCompare(query) {
   els.submitBtn.textContent = "DIFF…";
   try {
     const k = Math.min(state.topK, 10);
-    const data = await engine.compare(query, k, (msg, pct) => {
-      els.corpusMeta.textContent = msg;
-      els.compareGrid.innerHTML = `<div class="empty-state full-span"><div class="empty-kicker">INITIALIZING BROWSER ONNX // 1× CACHE</div><h2>Memuat encoder <em>multilingual-e5-base</em> (quantized int8)…</h2><p>${esc(msg)}${typeof pct === "number" ? ` (${pct}%)` : ""}</p><div class="score-meter" style="max-width:420px;margin-top:14px;height:8px"><div class="score-meter-fill semantic" style="width:${Math.max(5, pct || 5)}%"></div></div></div>`;
-    });
+    const data = await engine.compare(query, k);
     els.corpusMeta.textContent = defaultMetaLine();
 
     const bm25Set = new Set(data.results.bm25.map((x) => x.doc_id));
@@ -742,13 +684,13 @@ async function runCompare(query) {
       <div class="compare-kpis">
         <span class="compare-kpi">OVERLAP BM25∩SEM: <strong>${data.overlap.bm25_semantic_count}/${data.top_k}</strong> (J=${data.overlap.bm25_semantic_jaccard})</span>
         <span class="compare-kpi">HYBRID DUAL-HIT: <strong>${data.overlap.hybrid_from_both_count}/${data.top_k}</strong></span>
-        <span class="compare-kpi">LATENCY: <strong>BM25 ${data.latency_ms.bm25}ms · E5 ${data.latency_ms.semantic}ms</strong></span>
+        <span class="compare-kpi">LATENCY: <strong>BM25 ${data.latency_ms.bm25}ms · BGE-M3 ${data.latency_ms.semantic}ms</strong></span>
       </div>
     `;
 
     const cols = [
       { key: "bm25", title: "[A] BM25 KLASIK" },
-      { key: "semantic", title: "[B] SEMANTIC E5-BASE" },
+      { key: "semantic", title: "[B] SEMANTIC BGE-M3" },
       { key: "hybrid", title: "[C] HYBRID RRF k=60" },
     ];
 
@@ -817,11 +759,17 @@ function renderEvaluation() {
   const bestMap = [...data.overall].sort((a, b) => b["map@10"] - a["map@10"])[0];
   const rrfGain = byModel.hybrid["map@10"] - byModel.semantic["map@10"];
 
+  const EVAL_MODEL_LABELS = {
+    tfidf: "TF-IDF + Cosine",
+    bm25: "BM25",
+    semantic: "Semantic (E5-base)",
+    hybrid: "Hybrid (RRF)",
+  };
   const overallRows = data.overall
     .map(
       (r) => `
       <tr class="${r.model === bestMap.model ? "row-highlight" : ""}">
-        <td><strong>${MODEL_LABELS[r.model] || r.model}</strong></td>
+        <td><strong>${EVAL_MODEL_LABELS[r.model] || r.model}</strong></td>
         <td class="num">${r["p@5"].toFixed(4)}</td>
         <td class="num">${r["r@5"].toFixed(4)}</td>
         <td class="num">${r["mrr@5"].toFixed(4)}</td>
@@ -839,7 +787,7 @@ function renderEvaluation() {
       (r) => `
       <tr>
         <td>${r.category === "topical" ? "Topikal / Leksikal (Q01–Q06)" : "Semantik / Parafrase (Q07–Q12)"}</td>
-        <td><strong>${MODEL_LABELS[r.model] || r.model}</strong></td>
+        <td><strong>${EVAL_MODEL_LABELS[r.model] || r.model}</strong></td>
         <td class="num">${r["p@5"].toFixed(4)}</td>
         <td class="num">${r["p@10"].toFixed(4)}</td>
         <td class="num">${r["r@10"].toFixed(4)}</td>
@@ -871,11 +819,15 @@ function renderEvaluation() {
     .join("");
 
   els.evalContent.innerHTML = `
+    <div class="table-card" style="padding:12px 16px;font-size:0.84rem;line-height:1.5">
+      <strong>CATATAN TRANSPARANSI MODEL:</strong> Tabel evaluasi offline di bawah ini bersumber dari benchmark laporan akhir dan notebook Colab menggunakan <code>intfloat/multilingual-e5-base</code> (768d). Untuk demo web serverless tanpa unduhan browser (0 MB), pencarian langsung di Tab 01 &amp; 02 menggunakan <code>@cf/baai/bge-m3</code> (1024d) melalui Cloudflare Workers AI.
+    </div>
+
     <div class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-label">01 / MAP@10 TERTINGGI</div>
         <div class="kpi-value">${bestMap["map@10"].toFixed(3)}</div>
-        <div class="kpi-sub">${MODEL_LABELS[bestMap.model]}</div>
+        <div class="kpi-sub">${EVAL_MODEL_LABELS[bestMap.model]}</div>
       </div>
       <div class="kpi-card is-accent">
         <div class="kpi-label">02 / MRR@10 TERTINGGI</div>

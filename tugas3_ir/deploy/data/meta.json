@@ -2,9 +2,8 @@
   "n_documents": 974,
   "vocabulary_size": 16208,
   "avg_doc_length_tokens": 275.3,
-  "embedding_model": "intfloat/multilingual-e5-base",
-  "onnx_model": "Xenova/multilingual-e5-base",
-  "embedding_dim": 768,
+  "embedding_model": "@cf/baai/bge-m3",
+  "embedding_dim": 1024,
   "bm25_params": {
     "k1": 1.2,
     "b": 0.75
@@ -13,5 +12,6 @@
     "k": 60,
     "candidate_k": 50
   },
-  "runtime": "CLOUDFLARE EDGE + HF API"
+  "runtime": "CLOUDFLARE WORKERS AI · 0 MB",
+  "benchmark_model": "intfloat/multilingual-e5-base"
 }

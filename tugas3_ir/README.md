@@ -32,11 +32,12 @@ tugas3_ir/
 ├── web/
 │   ├── server.py                              # FastAPI backend API & static server
 │   └── static/                                # Editorial + Swiss/Y2K web UI (index.html, styles.css, app.js)
-├── deploy/                                    # Bundle static deployable (Cloudflare Workers + HF API / ONNX fallback)
-│   ├── data/                                  # docs.json, classic_index.json, embeddings.f16.bin, presets, eval
-│   ├── index.html, styles.css, app.js         # Mesin pencari client-side + HF Inference API (0 MB) & ONNX fallback
+├── deploy/                                    # Bundle static deployable (Cloudflare Workers AI + @cf/baai/bge-m3)
+│   ├── data/                                  # docs.json, classic_index.json, embeddings.f16.bin (1024d), presets, eval
+│   ├── index.html, styles.css, app.js         # Mesin pencari client-side (0 MB download model di browser)
 │   └── _headers & vercel.json                 # Konfigurasi header no-referrer & cache
-├── worker.js & wrangler.jsonc                 # Cloudflare Worker proxy (/api/embed -> HF warm E5-base, 24h edge cache)
+├── worker.js & wrangler.jsonc                 # Cloudflare Worker (/api/embed -> Workers AI @cf/baai/bge-m3, 24h cache)
+├── build_workers_ai_embeddings.py             # Skrip pembangkit vektor 974 dok + 12 preset bge-m3 untuk deploy/
 ├── notebooks/
 │   └── Tugas3_IR_Semantic_Hybrid_Search.ipynb # Notebook Colab-ready (10 bagian akademik, auto-clone & 6/6 test)
 ├── tests/
@@ -67,12 +68,9 @@ python -m unittest tests.test_tugas3 -v
 # 4. Jalankan prototipe web lokal (buka http://127.0.0.1:8000)
 python run_app.py
 
-# 5. (Opsional) Bangun ulang bundle static untuk Cloudflare Workers
+# 5. (Opsional) Bangun ulang bundle static & deploy Cloudflare Workers AI (0 MB download, gratis tanpa secret)
 python build_static_deploy.py
-
-# 6. (Opsional) Deploy Cloudflare Worker (0 MB download via HF Inference API)
-# Tambahkan secret HF_TOKEN (fine-grained token dengan izin Inference Providers) di Cloudflare Dashboard / Wrangler:
-npx wrangler secret put HF_TOKEN
+python build_workers_ai_embeddings.py   # setelah worker batch-enabled aktif
 npx wrangler deploy
 ```
 
